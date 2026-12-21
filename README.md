@@ -6,9 +6,13 @@ A foreman walks the track with a phone, captures photos, voice notes and measure
 
 ## Demo
 
-[![Field test at mile marker 3, documented in the app. Click to watch the 2-minute demo.](docs/media/field-test.jpg)](docs/media/railready-demo.mp4)
+https://github.com/user-attachments/assets/731de5a8-39ba-4ec7-b6db-169aa5bf274d
 
-[Watch the 2-minute demo video](docs/media/railready-demo.mp4) (MP4, 9 MB): the pitch, the phone app in the field and the office review.
+Two-minute demo: the pitch, the phone app in the field and the office review. [Download the MP4](docs/media/railready-demo.mp4).
+
+<img src="docs/media/field-test.jpg" width="420" alt="Field test at mile marker 3, documented in the app">
+
+Field test at mile marker 3, documented in the app.
 
 | Field capture on the phone | Departure check before leaving the site |
 | --- | --- |
