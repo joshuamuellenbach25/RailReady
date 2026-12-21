@@ -4,6 +4,24 @@ Field-to-invoice software for small rail inspection and repair contractors. Buil
 
 A foreman walks the track with a phone, captures photos, voice notes and measurements offline, and syncs them when signal returns. The office reviews AI-suggested findings, prices the repair, and sends the customer a proposal link. Acceptance creates exactly one work order.
 
+## Demo
+
+[![Field test at mile marker 3, documented in the app. Click to watch the 2-minute demo.](docs/media/field-test.jpg)](docs/media/railready-demo.mp4)
+
+[Watch the 2-minute demo video](docs/media/railready-demo.mp4) (MP4, 9 MB): the pitch, the phone app in the field and the office review.
+
+| Field capture on the phone | Departure check before leaving the site |
+| --- | --- |
+| <img src="docs/media/phone-capture.jpg" width="300" alt="Phone app capture screen with photo, video, voice note, measurement and location buttons"> | <img src="docs/media/phone-departure-check.jpg" width="300" alt="Departure check asking where the work is, with an answer field"> |
+
+**Office review.** The model marks a possible damaged tie and a rail joint on the photo. Each finding waits as "Does this look right?" until a person confirms it. Details from voice notes fill the checklist.
+
+![Office review screen: photo with marked findings, findings waiting for confirmation, and checklist values pulled from voice notes](docs/media/web-review.jpg)
+
+**Inspection summary.** Photos, the voice note transcript, open questions and an urgent safety warning on one page.
+
+![Inspection page with photos, voice note, transcript, open questions, checklist and an urgent safety warning](docs/media/web-inspection.jpg)
+
 ## What it does
 
 - **Offline field capture.** Expo app with a local SQLite store, SHA-256 hashed evidence and an outbox that syncs with backoff.
