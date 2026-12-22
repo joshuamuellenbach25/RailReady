@@ -6,37 +6,37 @@ def test_supplier_change_marks_needs_review_keeps_edits():
     c, D, e, s = ready()
     g = eng(c, e)
     lab = next(l for l in g["draft"]["lines"] if l["category"] == "labor")
-    r = c.patch(f"/engagements/{e}/lines/{lab['uuid']}", json={"expected_revision": rev(c, e), "description": "tscheck edited labor", "reviewed": True})
+    r = c.patch(f"/engagements/{e}/lines/{lab['uuid']}", json={"expected_revision": rev(c, e), "description": "test edited labor", "reviewed": True})
     assert r.status_code == 200, r.text[:300]
     sc = next(x for x in eng(c, e)["scope_items"] if x["uuid"] == s)
     r = c.patch(f"/scope-items/{s}", json={"expected_revision": sc["revision"], "material_responsibility": "Customer"})
     assert r.status_code == 200
     lines = eng(c, e)["draft"]["lines"]
     l2 = next(l for l in lines if l["uuid"] == lab["uuid"])
-    assert l2["description"] == "tscheck edited labor" and l2["reviewed"] is False
+    assert l2["description"] == "test edited labor" and l2["reviewed"] is False
     assert "changed" in l2["needs_review_reason"]
     v = c.post(f"/engagements/{e}/validate").json()
     assert not v["ok"] and any("Unreviewed" in b or "review" in b.lower() for b in v["blockers"]), v
 
 
 def _line(c, e, **kw):
-    b = dict(expected_revision=rev(c, e), category="general_repair", description="tscheck", quantity="1", unit="hour",
-             unit_cost="50", markup_pct="0", taxable=False, reason="tscheck")
+    b = dict(expected_revision=rev(c, e), category="general_repair", description="test", quantity="1", unit="hour",
+             unit_cost="50", markup_pct="0", taxable=False, reason="test")
     b.update(kw)
     return c.post(f"/engagements/{e}/lines", json=b)
 
 
 def test_duplicate_mobilization_and_labor_only():
     c, D, e, s = ready()
-    r = _line(c, e, category="mobilization", description="tscheck mob2", unit="trip")
+    r = _line(c, e, category="mobilization", description="test mob2", unit="trip")
     assert r.status_code == 422 and r.json()["detail"]["code"] == "duplicate_mobilization"
-    assert _line(c, e, category="mobilization", description="tscheck mob2", unit="trip", duplicate_reason="second spur").status_code == 200
+    assert _line(c, e, category="mobilization", description="test mob2", unit="trip", duplicate_reason="second spur").status_code == 200
     assert any(w["code"] == "duplicate_mobilization" for w in eng(c, e)["warnings"])
-    assert _line(c, e, description="tscheck labor-only", material_dependent=False).status_code == 200
-    assert _line(c, e, description="tscheck matdep", material_dependent=True).status_code == 200
+    assert _line(c, e, description="test labor-only", material_dependent=False).status_code == 200
+    assert _line(c, e, description="test matdep", material_dependent=True).status_code == 200
     review_all(c, e)
     bl = c.post(f"/engagements/{e}/validate").json()["blockers"]
-    assert any("tscheck matdep" in b for b in bl) and not any("tscheck labor-only" in b for b in bl), bl
+    assert any("test matdep" in b for b in bl) and not any("test labor-only" in b for b in bl), bl
 
 
 def test_not_applicable_cannot_clear_missing_spec():
@@ -45,7 +45,7 @@ def test_not_applicable_cannot_clear_missing_spec():
     sc = next(x for x in eng(c, e)["scope_items"] if x["uuid"] == s)
     c.patch(f"/scope-items/{s}", json={"expected_revision": sc["revision"], "specification": ""})
     v = c.get(f"/visits/{vid}").json()
-    c.post(f"/visits/{vid}/fields/tie_specification", json={"expected_revision": v["revision"], "action": "not_applicable", "reason": "tscheck"})
+    c.post(f"/visits/{vid}/fields/tie_specification", json={"expected_revision": v["revision"], "action": "not_applicable", "reason": "test"})
     review_all(c, e)
     bl = c.post(f"/engagements/{e}/validate").json()["blockers"]
     assert any("Specification missing" in b for b in bl), bl
@@ -69,7 +69,7 @@ def test_discrepancy_unreviewed_nophoto_expired_blockers():
 
 def test_further_assessment_no_charges():
     c, D, e, s = ready()
-    r = c.post(f"/engagements/{e}/scope-items", json={"kind": "further_assessment", "location": "tscheck switch 3", "reason": "Needs engineer review"})
+    r = c.post(f"/engagements/{e}/scope-items", json={"kind": "further_assessment", "location": "test switch 3", "reason": "Needs engineer review"})
     assert r.status_code == 200, r.text[:300]
     pv = c.get(f"/scope-items/{r.json()['uuid']}/package-preview").json()
     assert pv["lines"] == []

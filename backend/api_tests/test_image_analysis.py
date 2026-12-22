@@ -20,14 +20,14 @@ def test_real_photo_candidates_review(fm):
         assert c.get(k) not in (None, ""), (k, c)
     # out of bounds rejected
     r = fm.post(f"/evidence/{ev['uuid']}/candidates", json={"category": c["category"], "region": [0.9, 0.9, 0.5, 0.5],
-               "visible_reason": "tscheck", "assessability": "assessable", "uncertainty": "high"})
+               "visible_reason": "test", "assessability": "assessable", "uncertainty": "high"})
     assert r.status_code == 422 and "region" in r.text.lower(), r.text
     r = fm.post(f"/candidates/{c['uuid']}/decision", json={"action": "confirm", "expected_revision": c["revision"]})
     assert r.status_code == 200, r.text
     oid = r.json()["linked_observation_id"]
     obs = next(o for o in fm.get(f"/visits/{v['uuid']}/observations").json() if o["uuid"] == oid)
     assert obs["quantity"] is None and obs["specification"] is None
-    m = fm.post(f"/evidence/{ev['uuid']}/candidates", json={"category": c["category"], "visible_reason": "tscheck dismiss",
+    m = fm.post(f"/evidence/{ev['uuid']}/candidates", json={"category": c["category"], "visible_reason": "test dismiss",
                "assessability": "assessable", "uncertainty": "high"})
     assert m.status_code == 200, m.text
     m = m.json()

@@ -12,7 +12,7 @@ def test_agreement_preview_and_issue_blocks():
     bl = " | ".join(c.post(f"/engagements/{e}/validate").json()["blockers"])
     assert "Stale price" in bl or "not previewed" in bl.lower(), bl
     # unreviewed term edit
-    terms = dict(eng(c, e)["draft"]["terms"]); terms["payment_terms"] = "tscheck Net 10"
+    terms = dict(eng(c, e)["draft"]["terms"]); terms["payment_terms"] = "test Net 10"
     assert c.patch(f"/engagements/{e}/draft", json={"expected_revision": rev(c, e), "terms": terms}).status_code == 200
     c.get(f"/engagements/{e}/agreement-preview")
     bl = " | ".join(c.post(f"/engagements/{e}/validate").json()["blockers"])
@@ -27,12 +27,12 @@ def test_agreement_preview_and_issue_blocks():
 
 def test_publish_idempotent_immutable_supersede():
     c, D, e, s = ready()
-    r1 = publish(c, e, "tscheck-k1"); assert r1.status_code == 200, r1.text[:300]
+    r1 = publish(c, e, "test-k1"); assert r1.status_code == 200, r1.text[:300]
     v1 = r1.json()
     assert v1["version_no"] == 1 and len(v1["snapshot_hash"]) == 64 and len(v1["document_hash"]) == 64
     assert any(x.get("status") == "Issued" for x in c.get("/contracts").json()["contracts"] if x["version_id"] == v1["uuid"])
     # same key retry
-    r = c.post(f"/engagements/{e}/publish", json={"expected_revision": v1["draft_revision"], "idempotency_key": "tscheck-k1"})
+    r = c.post(f"/engagements/{e}/publish", json={"expected_revision": v1["draft_revision"], "idempotency_key": "test-k1"})
     assert r.status_code == 200 and r.json()["uuid"] == v1["uuid"], r.text[:200]
     p1 = c.get(f"/proposals/{v1['uuid']}/print").text
     # edit draft after publish
@@ -44,11 +44,11 @@ def test_publish_idempotent_immutable_supersede():
     assert c.get(f"/proposals/{v1['uuid']}/print").text == p1
     t = share(c, v1["uuid"])["token"]
     assert httpx.get(B + f"/public/proposals/{t}").json()["can_decide"] is True
-    r2 = publish(c, e, "tscheck-k2"); assert r2.status_code == 200, r2.text[:300]
+    r2 = publish(c, e, "test-k2"); assert r2.status_code == 200, r2.text[:300]
     assert r2.json()["version_no"] == 2
     v1c = c.get(f"/versions/{v1['uuid']}").json(); v1c = v1c.get("version", v1c)
     assert v1c["status"] == "Superseded"
     pub = httpx.get(B + f"/public/proposals/{t}").json()
     assert pub["can_decide"] is False
-    a = httpx.post(B + f"/public/proposals/{t}/accept", json={"name": "tscheck", "email": "t@example.com", "agree": True})
+    a = httpx.post(B + f"/public/proposals/{t}/accept", json={"name": "test", "email": "t@example.com", "agree": True})
     assert a.status_code >= 400

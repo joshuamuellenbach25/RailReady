@@ -10,8 +10,8 @@ def test_scenes_per_photo_exif_idempotent_failure_unsupported():
     land, portrait, rot = variants()
     heic = b"\x00\x00\x00\x18ftypheic\x00\x00\x00\x00mif1heic" + os.urandom(1500)
     ups = {n: upload(c, V, d, m, f) for n, d, m, f in [
-        ("land", land, "image/jpeg", "tscheck-land.jpg"), ("portrait", portrait, "image/jpeg", "tscheck-portrait.jpg"),
-        ("exif6", rot, "image/jpeg", "tscheck-exif6.jpg"), ("heic", heic, "image/heic", "tscheck.heic")]}
+        ("land", land, "image/jpeg", "test-land.jpg"), ("portrait", portrait, "image/jpeg", "test-portrait.jpg"),
+        ("exif6", rot, "image/jpeg", "test-exif6.jpg"), ("heic", heic, "image/heic", "test.heic")]}
     c.post(f"/visits/{V}/manifests", json={"members": [{"evidence_id": e, "sha256": h, "size": 0} for e, h in ups.values()]})
     res = {n: wait_scene(c, e) for n, (e, _) in ups.items()}
     js = {n: res[n]["status"] for n in res}

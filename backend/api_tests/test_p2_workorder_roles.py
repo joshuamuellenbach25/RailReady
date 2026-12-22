@@ -2,7 +2,7 @@ from p2helpers import *
 import re, uuid
 from conftest import login
 
-OK = {"name": "tscheck WO", "email": "tscheck@example.com", "agree": True}
+OK = {"name": "test WO", "email": "test@example.com", "agree": True}
 
 
 def test_work_order_access_flow_and_print():

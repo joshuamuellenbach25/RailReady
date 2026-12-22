@@ -39,7 +39,7 @@ def test_scene_media_privacy_and_anchor_move():
     assert c.get(f"/inventory-items/{it['item_id']}/crop").content[:3] == b"\xff\xd8\xff"
     # JRN-94 anchor move
     an = it["anchor"]; before = it["review_state"]
-    mv = c.put(f"/anchors/{an['anchor_id']}", json={"expected_version": an["version"], "image_point": [0.4, 0.6], "reason": "tscheck move"})
+    mv = c.put(f"/anchors/{an['anchor_id']}", json={"expected_version": an["version"], "image_point": [0.4, 0.6], "reason": "test move"})
     assert mv.status_code == 200, mv.text[:300]
     assert mv.json()["version"] == an["version"] + 1 and mv.json()["placement"] == "manual"
     inv2 = {i["item_id"]: i for i in c.get(f"/visits/{V}/inventory?evidence_id={E}").json()["items"]}

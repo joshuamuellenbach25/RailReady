@@ -7,8 +7,8 @@ from p2helpers import demo, ready, publish, share, rev, eng, B
 def test_tie_whole_number():
     c, D = demo()
     E = D["jobs"]["ready_to_estimate"]["engagement_id"]
-    body = {"category": "material", "description": "tscheck-crosstie", "unit": "each", "unit_cost": "62.50",
-            "markup_pct": "20", "taxable": True, "reason": "tscheck"}
+    body = {"category": "material", "description": "test-crosstie", "unit": "each", "unit_cost": "62.50",
+            "markup_pct": "20", "taxable": True, "reason": "test"}
     bad = c.post(f"/engagements/{E}/lines", json={**body, "expected_revision": rev(c, E), "quantity": "8.5"})
     assert bad.status_code == 422 and bad.json()["detail"]["message"] == "Whole number required", bad.text[:300]
     good = c.post(f"/engagements/{E}/lines", json={**body, "expected_revision": rev(c, E), "quantity": "8"})
@@ -24,7 +24,7 @@ def test_accept_duplicate_one_work_order():
     t = sh["token"]
     pub = httpx.get(f"{B}/public/proposals/{t}").json()
     key = uuid.uuid4().hex
-    payloads = [{"name": "tscheck Customer", "email": "t@example.com", "agree": True}]
+    payloads = [{"name": "test Customer", "email": "t@example.com", "agree": True}]
     a1 = httpx.post(f"{B}/public/proposals/{t}/accept", json=payloads[0])
     a2 = httpx.post(f"{B}/public/proposals/{t}/accept", json=payloads[0])
     assert a1.status_code == 200, a1.text[:400]

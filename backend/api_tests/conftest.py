@@ -35,7 +35,7 @@ def est():
 
 def new_visit(c, slug, site="s-pinecrest", perm="Granted"):
     r = c.post("/visits", json={"uuid": str(uuid.uuid4()), "site_id": site,
-                                "title": f"tscheck-{slug}-{uuid.uuid4().hex[:6]}", "processing_permission": perm})
+                                "title": f"test-{slug}-{uuid.uuid4().hex[:6]}", "processing_permission": perm})
     assert r.status_code == 200, r.text
     return r.json()
 

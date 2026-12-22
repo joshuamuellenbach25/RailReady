@@ -15,7 +15,7 @@ def test_verified_receipt_idempotent(fm):
 
 def test_partial_hash_mismatch_blocks_submit(fm):
     v = new_visit(fm, "partial", perm="Denied")
-    ok = add_note(fm, v["uuid"], "tscheck partial ok")
+    ok = add_note(fm, v["uuid"], "test partial ok")
     b = PHOTO.read_bytes()
     bad = add_file(fm, v["uuid"], PHOTO, "photo", "image/jpeg", upload=False, verify=False)
     r = fm.put(f"/evidence/{bad['uuid']}/content", files={"file": ("x.jpg", b[:-10] + b"corrupted!", "image/jpeg")})

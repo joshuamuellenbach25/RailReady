@@ -28,7 +28,7 @@ def test_audio_transcription_correction(fm):
     manifest(fm, v["uuid"], [ev]); wait_jobs(fm, v["uuid"], 200)
     ts = fm.get(f"/evidence/{ev['uuid']}/transcripts").json()
     assert ts and ts[0].get("model_id") and ts[0]["text"], ts
-    r = fm.post(f"/evidence/{ev['uuid']}/transcripts", json={"text": "tscheck corrected", "base_version": ts[-1]["version"]})
+    r = fm.post(f"/evidence/{ev['uuid']}/transcripts", json={"text": "test corrected", "base_version": ts[-1]["version"]})
     assert r.status_code == 200, r.text
     ts2 = fm.get(f"/evidence/{ev['uuid']}/transcripts").json()
-    assert ts2[0]["text"] == ts[0]["text"] and ts2[0]["model_id"] and ts2[-1]["text"] == "tscheck corrected"
+    assert ts2[0]["text"] == ts[0]["text"] and ts2[0]["model_id"] and ts2[-1]["text"] == "test corrected"

@@ -2,8 +2,8 @@ from p2helpers import *
 
 
 def line(c, e, **kw):
-    body = dict(expected_revision=rev(c, e), category="labor", description="tscheck-money", quantity="1", unit="each",
-                unit_cost="1", markup_pct="0", taxable=True, reason="tscheck")
+    body = dict(expected_revision=rev(c, e), category="labor", description="test-money", quantity="1", unit="each",
+                unit_cost="1", markup_pct="0", taxable=True, reason="test")
     body.update(kw)
     return c.post(f"/engagements/{e}/lines", json=body)
 

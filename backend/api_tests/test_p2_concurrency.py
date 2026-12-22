@@ -1,7 +1,7 @@
 from p2helpers import *
 import asyncio
 
-OK = {"name": "tscheck Racer", "email": "tscheck@example.com", "agree": True}
+OK = {"name": "test Racer", "email": "test@example.com", "agree": True}
 
 
 def wo_count(c, e):
@@ -35,15 +35,15 @@ def test_accept_races_revoke_publish_changes():
     rv = rev(c, e)
     calls = [("POST", B + f"/public/proposals/{t}/accept", OK, {})] * 3 + [
         ("POST", B + f"/links/{sh['link_id']}/revoke", None, H),
-        ("POST", B + f"/engagements/{e}/publish", {"expected_revision": rv, "idempotency_key": "tscheck-race"}, H),
-        ("POST", B + f"/public/proposals/{t}/changes", {**OK, "comment": "tscheck race", "request_key": "tscheck-race"}, {})]
+        ("POST", B + f"/engagements/{e}/publish", {"expected_revision": rv, "idempotency_key": "test-race"}, H),
+        ("POST", B + f"/public/proposals/{t}/changes", {**OK, "comment": "test race", "request_key": "test-race"}, {})]
     rs = asyncio.run(_burst(calls))
     wos = wo_count(c, e)
     assert len(wos) <= 1
     g = eng(c, e)
     if wos:
         assert wos[0]["accepted_version_id"] == v["uuid"]
-        assert not [d for d in g["decisions"] if "tscheck race" in str(d)], "change request also stored after accept"
+        assert not [d for d in g["decisions"] if "test race" in str(d)], "change request also stored after accept"
         assert not [x for x in g["versions"] if x.get("version_no") == 2 and x.get("status") != "Void"], "v2 published after acceptance"
 
 

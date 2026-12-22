@@ -12,7 +12,7 @@ def test_sites_scoped(fm):
 def test_foreign_ids_404_no_write(fm):
     iso = login("foreman@isolation.example")
     v = new_visit(fm, "auth")
-    ev = add_note(fm, v["uuid"], "tscheck-auth note")
+    ev = add_note(fm, v["uuid"], "test-auth note")
     assert fm.get("/visits/v-seed-iso").status_code == 404
     assert iso.get(f"/visits/{v['uuid']}").status_code == 404
     assert iso.get(f"/evidence/{ev['uuid']}/content").status_code == 404
@@ -20,5 +20,5 @@ def test_foreign_ids_404_no_write(fm):
     assert r.status_code == 404
     r = iso.post(f"/visits/{v['uuid']}/observations", json={"uuid": str(uuid.uuid4()), "kind": "location", "text": "x"})
     assert r.status_code == 404
-    assert fm.get(f"/visits/{v['uuid']}").json()["title"].startswith("tscheck-auth")
+    assert fm.get(f"/visits/{v['uuid']}").json()["title"].startswith("test-auth")
     assert len(fm.get(f"/visits/{v['uuid']}/observations").json()) == 0

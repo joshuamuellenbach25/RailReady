@@ -1,6 +1,6 @@
 from p2helpers import *
 
-OK = {"name": "tscheck Customer", "email": "tscheck@example.com", "agree": True}
+OK = {"name": "test Customer", "email": "test@example.com", "agree": True}
 
 
 def test_accept_field_errors_no_decision():
@@ -14,7 +14,7 @@ def test_accept_field_errors_no_decision():
 
 def test_change_request_topic_and_copy():
     c, D, e, v = published(); t = share(c, v["uuid"])["token"]
-    r = httpx.post(B + f"/public/proposals/{t}/changes", json={**OK, "comment": "Can you lower the trip charge?", "request_key": "tscheck-cr"})
+    r = httpx.post(B + f"/public/proposals/{t}/changes", json={**OK, "comment": "Can you lower the trip charge?", "request_key": "test-cr"})
     assert r.status_code == 200, r.text[:300]
     assert "price" not in r.text.lower() or "topic" not in r.text
     pub = httpx.get(B + f"/public/proposals/{t}")

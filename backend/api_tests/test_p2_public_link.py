@@ -35,7 +35,7 @@ def test_revoke_denies_and_new_link_same_version():
     assert c.post(f"/links/{sh['link_id']}/revoke").status_code == 200
     assert httpx.get(B + f"/public/proposals/{t}").status_code in (403, 404, 410)
     assert httpx.get("http://localhost:8001" + url).status_code in (403, 404, 410)
-    a = httpx.post(B + f"/public/proposals/{t}/accept", json={"name": "tscheck", "email": "t@example.com", "agree": True})
+    a = httpx.post(B + f"/public/proposals/{t}/accept", json={"name": "test", "email": "t@example.com", "agree": True})
     assert a.status_code in (403, 404, 410)
     assert eng(c, e)["work_order"] is None
     t2 = share(c, v["uuid"])["token"]
@@ -55,5 +55,5 @@ def test_expiry_site_local_then_rejected():
     assert ex["local"] == local
     assert datetime.datetime.fromisoformat(ex["utc"]) == loc.astimezone(datetime.timezone.utc)
     time.sleep(max(0, (loc - datetime.datetime.now(ZoneInfo(tz))).total_seconds()) + 3)
-    a = httpx.post(B + f"/public/proposals/{t}/accept", json={"name": "tscheck", "email": "t@example.com", "agree": True})
+    a = httpx.post(B + f"/public/proposals/{t}/accept", json={"name": "test", "email": "t@example.com", "agree": True})
     assert a.status_code >= 400 and "This proposal has expired" in a.text, a.text[:200]
