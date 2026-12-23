@@ -9,26 +9,19 @@ A rail foreman can photograph a damaged tie, record a voice note and mark the lo
 One field photo, from the phone to the accepted job. The web app serves both the office and the customer.
 
 ```mermaid
-%%{init: {"sequence": {"actorFontSize": 18, "messageFontSize": 18, "noteFontSize": 17, "actorMargin": 60, "width": 170, "noteMargin": 16, "boxMargin": 12, "messageMargin": 34, "diagramMarginX": 90, "mirrorActors": false}}}%%
+%%{init: {"themeVariables": {"noteBkgColor": "#fff8c5", "noteBorderColor": "#9a6700", "noteTextColor": "#000000"}, "sequence": {"actorFontSize": 18, "messageFontSize": 18, "noteFontSize": 18, "actorMargin": 50, "width": 150, "height": 50, "noteMargin": 14, "boxMargin": 8, "messageMargin": 30, "diagramMarginX": 20, "diagramMarginY": 10, "mirrorActors": false}}}%%
 sequenceDiagram
     participant P as Phone app
     participant S as Server
     participant W as Web app
-
-    Note over P: Offline: photo file and<br/>its SHA-256 saved,<br/>record marked Queued
-    P->>S: upload photo<br/>and its hash
-    Note over S: re-hash the stored bytes,<br/>match: Verified
-    Note over S: verified photos only:<br/>queue the AI analysis
-    Note over S: AI findings saved as<br/>Pending, never as facts
-    P->>S: manifest, then submit<br/>(refused until<br/>all verified)
-    W->>S: office: confirm, correct<br/>or dismiss findings
-    W->>S: office: enter scope<br/>and prices, publish
-    Note over S: frozen version, every<br/>priced line reviewed by<br/>a person, AI findings<br/>never priced
-    W->>S: office: share link
-    S-->>W: link, stored only as<br/>a hash of its token
-    W->>S: customer: accept
-    Note over S: compare-and-swap:<br/>latest unexpired version,<br/>none accepted yet,<br/>no changes requested
-    S-->>W: exactly one work order<br/>(unique index)
+    Note over P: offline: photo and its<br/>SHA-256 saved, Queued
+    P->>S: upload photo and hash
+    Note over S: re-hash matches: Verified,<br/>then AI findings saved as Pending
+    P->>S: submit, refused until<br/>every photo is Verified
+    W->>S: office reviews findings, enters<br/>scope and prices, publishes
+    Note over S,W: published version is frozen,<br/>AI findings are never priced
+    W->>S: customer accepts by link<br/>(token stored only as a hash)
+    S-->>W: compare-and-swap:<br/>exactly one work order
 ```
 
 ## My contribution
