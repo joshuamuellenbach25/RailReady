@@ -17,9 +17,9 @@ sequenceDiagram
     Note over P: offline: photo and its<br/>SHA-256 saved, Queued
     P->>S: upload photo and hash
     Note over S: re-hash matches: Verified,<br/>then AI findings saved<br/>as Pending
-    P->>S: submit, refused until<br/>every item is Verified
+    P->>S: submit once every<br/>item is Verified
     W->>S: office reviews<br/>findings, enters<br/>scope and prices,<br/>publishes
-    Note over S,W: published version<br/>is frozen, AI findings<br/>are never priced
+    Note over S,W: office sets the prices,<br/>publishing locks<br/>the version
     W->>S: customer accepts<br/>by link (token<br/>stored as a hash)
     S-->>W: compare-and-swap:<br/>exactly one<br/>work order
 ```
