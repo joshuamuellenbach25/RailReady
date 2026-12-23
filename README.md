@@ -9,7 +9,7 @@ A rail foreman can photograph a damaged tie, record a voice note and mark the lo
 One field photo, from the phone to the accepted job. The web app serves both the office and the customer.
 
 ```mermaid
-%%{init: {"themeCSS": "* { filter: none !important; box-shadow: none !important; }", "themeVariables": {"noteBkgColor": "#fff8c5", "noteBorderColor": "#9a6700", "noteTextColor": "#000000"}, "sequence": {"actorFontSize": 18, "messageFontSize": 18, "noteFontSize": 18, "actorMargin": 40, "width": 110, "height": 50, "noteMargin": 10, "boxMargin": 6, "messageMargin": 22, "diagramMarginX": 20, "diagramMarginY": 10, "mirrorActors": true}}}%%
+%%{init: {"themeCSS": "* { filter: none !important; box-shadow: none !important; }", "themeVariables": {"noteBkgColor": "#fff8c5", "noteBorderColor": "#9a6700", "noteTextColor": "#000000"}, "sequence": {"actorFontSize": 18, "messageFontSize": 18, "noteFontSize": 18, "actorMargin": 40, "width": 110, "height": 44, "noteMargin": 8, "boxMargin": 6, "messageMargin": 12, "diagramMarginX": 20, "diagramMarginY": 10, "mirrorActors": true}}}%%
 sequenceDiagram
     participant P as Phone app
     participant S as Server
