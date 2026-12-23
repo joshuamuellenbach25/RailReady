@@ -64,10 +64,6 @@ https://github.com/user-attachments/assets/731de5a8-39ba-4ec7-b6db-169aa5bf274d
 
 The demo covers the pitch, field capture and office review. [Open the MP4](docs/media/railready-demo.mp4).
 
-<img src="docs/media/field-test.jpg" width="420" alt="Field test at mile marker 3, documented in the app">
-
-Field test at mile marker 3, documented in the app.
-
 | Field capture on the phone | Departure check before leaving the site |
 | --- | --- |
 | <img src="docs/media/phone-capture.jpg" width="300" alt="Phone app capture screen with photo, video, voice note, measurement and location buttons"> | <img src="docs/media/phone-departure-check.jpg" width="300" alt="Departure check asking where the work is, with an answer field"> |
