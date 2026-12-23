@@ -1,14 +1,41 @@
 # RailReady
 
-Field-to-invoice software for small rail inspection and repair contractors. Built at VibeCon 2026 (Construction track) by Team Railready.
+A rail foreman can photograph a damaged tie, record a voice note and mark the location without a signal. When the phone reconnects, the office can review the evidence, price the repair and send a proposal. A person checks each AI finding before it goes into an estimate.
 
-A foreman walks the track with a phone, captures photos, voice notes and measurements offline, and syncs them when signal returns. The office reviews AI-suggested findings, prices the repair, and sends the customer a proposal link. Acceptance creates exactly one work order.
+[Watch the two-minute demo](#demo) · [Image evaluation](#image-evaluation) · [Field test](https://joshuamuellenbach.com/projects/railready) · [Run locally](#running-locally)
+
+## My contribution
+
+Karthik Reddy Pagilla and I built RailReady for the construction track at VibeCon 2026. I field-tested the map and capture screen in San Francisco and wrote our pitch. After the event, I [added map-based inspections, work orders, invoices and handoff checklists](https://github.com/joshuamuellenbach25/RailReady/commit/c35682e6c48813e25b946568ffb2b3e0244c3d46) and open-sourced the project.
+
+## How the image review works
+
+1. **Find possible damage.** The [photo pipeline](backend/photo_pipeline.py) locates track components and examines each one in the context of the whole photo.
+2. **Keep findings tied to the photo.** The [3D processor](backend/photo_scene_processor.py) runs Depth Anything V2 Small with ONNX Runtime to estimate relative depth from one photo. It builds a 3D scene from colored points called Gaussian splats. A reviewer can trace a marker back to the original photo.
+3. **Ask for a decision.** The [review screen](frontend/src/components/rr/CandidateCard.jsx) lets the reviewer confirm, correct or dismiss a suggestion. The [API](backend/routes_ai.py) records the decision.
+
+## Image evaluation
+
+How often does the model flag a tie when the instructions change? The [image analysis code](backend/ai_image.py) ran two prompts on the same 20 U.S. track images. The comparison uses a reconstruction of the earlier prompt.
+
+| On the same 20 images | Reconstructed v1.2 | v1.3.1 |
+| --- | ---: | ---: |
+| Images flagged for tie deterioration | 14 | 3 |
+| Images flagged for a missing or displaced fastener | 13 | 7 |
+| Images the model could not assess | 4 | 7 |
+| Median time per image | 9.4 s | 8.2 s |
+
+With the revised prompt, the model raised fewer flags and declined to assess more images. Human reviewers still need to check which flags were justified and which defects the model missed. One case worth checking is [wc028](eval/tie_fastener/originals/wc028.jpg), where the earlier prompt flagged a fastener and the revised prompt did not.
+
+[Evaluation report](eval/tie_fastener/REPORT.md) · [Saved outputs](eval/tie_fastener/results) · [Review sheet](eval/tie_fastener/review_sheet.csv) · [Image credits](eval/tie_fastener/manifest.csv)
+
+The current review sheet has 37 images, including these 20. The report preserves earlier results for five additional overhead images that have since been archived.
 
 ## Demo
 
 https://github.com/user-attachments/assets/731de5a8-39ba-4ec7-b6db-169aa5bf274d
 
-Two-minute demo: the pitch, the phone app in the field and the office review. [Download the MP4](docs/media/railready-demo.mp4).
+The demo covers the pitch, field capture and office review. [Open the MP4](docs/media/railready-demo.mp4).
 
 <img src="docs/media/field-test.jpg" width="420" alt="Field test at mile marker 3, documented in the app">
 
@@ -20,7 +47,7 @@ Field test at mile marker 3, documented in the app.
 
 **Office review.** The model marks a possible damaged tie and a rail joint on the photo. Each finding waits as "Does this look right?" until a person confirms it. Details from voice notes fill the checklist.
 
-![Office review screen: photo with marked findings, findings waiting for confirmation, and checklist values pulled from voice notes](docs/media/web-review.jpg)
+![Office review screen with photo markers, pending findings and checklist values from voice notes](docs/media/web-review.jpg)
 
 **Inspection summary.** Photos, the voice note transcript, open questions and an urgent safety warning on one page.
 
@@ -76,7 +103,7 @@ AI features need `EMERGENT_LLM_KEY` (or your own adapter) and `RAILREADY_DEPTH_M
 
 ## Team
 
-Joshua Muellenbach and Karthik Reddy Pagilla.
+[Joshua Muellenbach](https://joshuamuellenbach.com/projects/railready) and Karthik Reddy Pagilla.
 
 ## License
 
