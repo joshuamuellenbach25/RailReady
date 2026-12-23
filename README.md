@@ -4,33 +4,6 @@ A rail foreman can photograph a damaged tie, record a voice note and mark the lo
 
 [Watch the two-minute demo](#demo) · [Image evaluation](#image-evaluation) · [Field test](https://joshuamuellenbach.com/projects/railready) · [Run locally](#running-locally)
 
-## My contribution
-
-Karthik Reddy Pagilla and I built RailReady for the construction track at VibeCon 2026. I field-tested the map and capture screen in San Francisco and wrote our pitch. After the event, I [added map-based inspections, work orders, invoices and handoff checklists](https://github.com/joshuamuellenbach25/RailReady/commit/c35682e6c48813e25b946568ffb2b3e0244c3d46) and open-sourced the project.
-
-## How the image review works
-
-1. **Find possible damage.** The [photo pipeline](backend/photo_pipeline.py) locates track components and examines each one in the context of the whole photo.
-2. **Keep findings tied to the photo.** The [3D processor](backend/photo_scene_processor.py) runs Depth Anything V2 Small with ONNX Runtime to estimate relative depth from one photo. It builds a 3D scene from colored points called Gaussian splats. A reviewer can trace a marker back to the original photo.
-3. **Ask for a decision.** The [review screen](frontend/src/components/rr/CandidateCard.jsx) lets the reviewer confirm, correct or dismiss a suggestion. The [API](backend/routes_ai.py) records the decision.
-
-## Image evaluation
-
-How often does the model flag a tie when the instructions change? The [image analysis code](backend/ai_image.py) ran two prompts on the same 20 U.S. track images. The comparison uses a reconstruction of the earlier prompt.
-
-| On the same 20 images | Reconstructed v1.2 | v1.3.1 |
-| --- | ---: | ---: |
-| Images flagged for tie deterioration | 14 | 3 |
-| Images flagged for a missing or displaced fastener | 13 | 7 |
-| Images the model could not assess | 4 | 7 |
-| Median time per image | 9.4 s | 8.2 s |
-
-With the revised prompt, the model raised fewer flags and declined to assess more images. Human reviewers still need to check which flags were justified and which defects the model missed. One case worth checking is [wc028](eval/tie_fastener/originals/wc028.jpg), where the earlier prompt flagged a fastener and the revised prompt did not.
-
-[Evaluation report](eval/tie_fastener/REPORT.md) · [Saved outputs](eval/tie_fastener/results) · [Review sheet](eval/tie_fastener/review_sheet.csv) · [Image credits](eval/tie_fastener/manifest.csv)
-
-The current review sheet has 37 images, including these 20. The report preserves earlier results for five additional overhead images that have since been archived.
-
 ## How a photo becomes a work order
 
 One field photo, from the phone to the accepted job. Routes are the real API paths in `backend/`.
@@ -61,6 +34,33 @@ sequenceDiagram
     API->>DB: work order insert-if-absent<br/>plus unique index
     API-->>C: accepted, exactly one work order
 ```
+
+## My contribution
+
+Karthik Reddy Pagilla and I built RailReady for the construction track at VibeCon 2026. I field-tested the map and capture screen in San Francisco and wrote our pitch. After the event, I [added map-based inspections, work orders, invoices and handoff checklists](https://github.com/joshuamuellenbach25/RailReady/commit/c35682e6c48813e25b946568ffb2b3e0244c3d46) and open-sourced the project.
+
+## How the image review works
+
+1. **Find possible damage.** The [photo pipeline](backend/photo_pipeline.py) locates track components and examines each one in the context of the whole photo.
+2. **Keep findings tied to the photo.** The [3D processor](backend/photo_scene_processor.py) runs Depth Anything V2 Small with ONNX Runtime to estimate relative depth from one photo. It builds a 3D scene from colored points called Gaussian splats. A reviewer can trace a marker back to the original photo.
+3. **Ask for a decision.** The [review screen](frontend/src/components/rr/CandidateCard.jsx) lets the reviewer confirm, correct or dismiss a suggestion. The [API](backend/routes_ai.py) records the decision.
+
+## Image evaluation
+
+How often does the model flag a tie when the instructions change? The [image analysis code](backend/ai_image.py) ran two prompts on the same 20 U.S. track images. The comparison uses a reconstruction of the earlier prompt.
+
+| On the same 20 images | Reconstructed v1.2 | v1.3.1 |
+| --- | ---: | ---: |
+| Images flagged for tie deterioration | 14 | 3 |
+| Images flagged for a missing or displaced fastener | 13 | 7 |
+| Images the model could not assess | 4 | 7 |
+| Median time per image | 9.4 s | 8.2 s |
+
+With the revised prompt, the model raised fewer flags and declined to assess more images. Human reviewers still need to check which flags were justified and which defects the model missed. One case worth checking is [wc028](eval/tie_fastener/originals/wc028.jpg), where the earlier prompt flagged a fastener and the revised prompt did not.
+
+[Evaluation report](eval/tie_fastener/REPORT.md) · [Saved outputs](eval/tie_fastener/results) · [Review sheet](eval/tie_fastener/review_sheet.csv) · [Image credits](eval/tie_fastener/manifest.csv)
+
+The current review sheet has 37 images, including these 20. The report preserves earlier results for five additional overhead images that have since been archived.
 
 ## Demo
 
