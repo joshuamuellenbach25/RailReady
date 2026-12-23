@@ -65,6 +65,36 @@ Field test at mile marker 3, documented in the app.
 - **Video capture and review**, plus a step guide (Capture, Review, Details) and handoff checklists that block submission until required items are answered.
 - **Role scoping.** JWT auth. Foremen, estimators and customers each see only their own routes and data.
 
+## How a photo becomes a work order
+
+One field photo, from the phone to the accepted job. Routes are the real API paths in `backend/`.
+
+```mermaid
+sequenceDiagram
+    participant F as Foreman (Expo app)
+    participant API as FastAPI backend
+    participant AI as Photo analysis job
+    participant O as Office (web app)
+    participant C as Customer (proposal link)
+    participant DB as MongoDB
+
+    Note over F: Offline: photo saved to SQLite with its SHA-256,<br/>queued in the outbox
+    F->>API: POST /visits/{id}/evidence, PUT content
+    F->>API: POST /evidence/{id}/verify
+    API->>API: server hash = phone hash? Verified : Hash mismatch
+    API->>AI: enqueue analysis (verified photos only)
+    AI->>DB: findings saved as candidates, never as facts
+    O->>API: POST /candidates/{id}/decision
+    Note over O,API: A person confirms, corrects or dismisses<br/>every finding before it can be priced
+    O->>API: scope items, lines, POST /engagements/{id}/publish
+    API->>DB: frozen, immutable proposal version
+    O->>API: POST /versions/{id}/share (link stores only a token hash)
+    C->>API: POST /proposals/{token}/accept
+    API->>DB: compare-and-swap: accept only if no version is accepted yet
+    API->>DB: work order insert-if-absent + unique index
+    API-->>C: accepted, exactly one work order
+```
+
 ## Stack
 
 | Part | Technology |
