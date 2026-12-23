@@ -18,7 +18,7 @@ sequenceDiagram
     P->>S: upload photo and hash
     Note over S: re-hash matches: Verified,<br/>then AI findings saved<br/>as Pending
     P->>S: submit once every<br/>item is Verified
-    W->>S: office reviews<br/>findings, prices<br/>them, publishes
+    W->>S: office reviews<br/>findings, enters<br/>scope, publishes
     Note over S,W: office sets the prices,<br/>publishing locks<br/>the version
     W->>S: customer accepts<br/>by hashed-token link
     S-->>W: compare-and-swap:<br/>exactly one<br/>work order
