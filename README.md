@@ -9,18 +9,18 @@ A rail foreman can photograph a damaged tie, record a voice note and mark the lo
 One field photo, from the phone to the accepted job. The web app serves both the office and the customer.
 
 ```mermaid
-%%{init: {"themeVariables": {"noteBkgColor": "#fff8c5", "noteBorderColor": "#9a6700", "noteTextColor": "#000000"}, "sequence": {"actorFontSize": 18, "messageFontSize": 18, "noteFontSize": 18, "actorMargin": 50, "width": 150, "height": 50, "noteMargin": 14, "boxMargin": 8, "messageMargin": 30, "diagramMarginX": 20, "diagramMarginY": 10, "mirrorActors": false}}}%%
+%%{init: {"themeVariables": {"noteBkgColor": "#fff8c5", "noteBorderColor": "#9a6700", "noteTextColor": "#000000"}, "sequence": {"actorFontSize": 18, "messageFontSize": 18, "noteFontSize": 18, "actorMargin": 40, "width": 140, "height": 50, "noteMargin": 10, "boxMargin": 6, "messageMargin": 22, "diagramMarginX": 20, "diagramMarginY": 10, "mirrorActors": false}}}%%
 sequenceDiagram
     participant P as Phone app
     participant S as Server
     participant W as Web app
     Note over P: offline: photo and its<br/>SHA-256 saved, Queued
     P->>S: upload photo and hash
-    Note over S: re-hash matches: Verified,<br/>then AI findings saved as Pending
+    Note over S: re-hash matches: Verified,<br/>then AI findings saved<br/>as Pending
     P->>S: submit, refused until<br/>every photo is Verified
-    W->>S: office reviews findings, enters<br/>scope and prices, publishes
+    W->>S: office reviews findings,<br/>enters scope and prices,<br/>publishes
     Note over S,W: published version is frozen,<br/>AI findings are never priced
-    W->>S: customer accepts by link<br/>(token stored only as a hash)
+    W->>S: customer accepts by link<br/>(token stored as a hash)
     S-->>W: compare-and-swap:<br/>exactly one work order
 ```
 
