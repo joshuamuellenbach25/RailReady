@@ -42,6 +42,8 @@ export default function CandidateCard({ item, n, locked, active, onActive, onDec
         <span data-testid={`candidate-question-${n}`}>{item.label}{item.pending ? ". Does this look right?" : ""}</span>
       </h3>
       {!item.pending ? <Badge testid={`candidate-state-${n}`} label={item.review_state} /> : null}
+      {/* Demo sessions on a fresh install use a saved sample result. Say so, so it is never read as a new AI check. */}
+      {item.raw?.saved_analysis?.sample_data ? <p data-testid={`candidate-sample-note-${n}`} className="text-[14px] text-[#59636B]">Sample data: a saved model result from the image evaluation, not a new analysis.</p> : null}
       {item.admission === "review" ? <p className="text-[14px] text-[#7A4A00]">Not sure about this one. Check it against the photo.</p> : null}
       {item.reason ? <p className="text-[15px] text-[#3C444B]"><span className="font-medium text-[#202428]">What stood out: </span><span data-raw="1">{item.reason}</span></p> : null}
       {!item.boxed ? <p data-testid={`candidate-unlocalized-note-${n}`} className="text-[14px] text-[#59636B]">{unboxedText}</p> : null}

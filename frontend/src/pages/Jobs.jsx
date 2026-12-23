@@ -33,7 +33,7 @@ function normJob(j) {
     woId: pick(j.work_order_id, wo?.uuid),
     woNumber: pick(j.work_order_number, wo?.number, typeof j.work_order === "string" ? j.work_order : null),
     woAccess: pick(j.work_order_access_status, wo?.access_status),
-    saved: !!pick(j.saved_analysis, j.has_saved_analysis, j.label === "Saved analysis" ? true : null),
+    saved: !!pick(j.saved_analysis, j.has_saved_analysis, ["Saved analysis", "Sample analysis"].includes(j.label) ? true : null),
     fromInbox: !!j._fromInbox,
   };
 }

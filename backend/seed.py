@@ -138,6 +138,8 @@ async def seed():
             await jobs.enqueue(v, "text_checks", nid, "note")
     await seed_ready_visit("v-seed-ready", "")
     await seed_ready_visit("v-seed-ready-demo", "-demo")
+    # The public demo (routes_demo.py) needs one finished photo analysis to copy. Load the sample one.
+    await seed_sample_analysis()
     if not await db.observations.find_one({"uuid": "o-seed-ni"}):
         await db.observations.insert_one(base("o-seed-ni", workspace_id=WS1, visit_id="v-seed-cascade", kind="not_inspected",
                                               area="Spur 2 (switch to bumper)", reason="Loaded grain cars spotted on track; no safe access.",
@@ -183,3 +185,50 @@ async def seed_ready_visit(vid: str, sfx: str):
                                      location="Spur 1, gate to scale house", inspected_quantity=12, repair_quantity=8, unit="each", tie_type="crosstie",
                                      specification="Crosstie 7x9x8'6\" hardwood grade 5", material_responsibility="Contractor",
                                      access_disposition="Customer confirms track time; gate code at dispatch", reason=None, confirmed_by=E1))
+
+
+# ---- sample photo analysis for the public demo ----
+# The demo copies a finished photo analysis into every new demo session. A fresh install has never run
+# the photo model, so there is nothing to copy and "Try the demo" fails with a 503. This step loads ONE
+# saved model result for the seeded photo so the demo works with no AI key.
+# It is SAMPLE DATA: the file in sample_data/ is the model's answer for this exact photo, saved during the
+# image evaluation (eval/tie_fastener/results/img-v1.3.1__p1-tie_old_rotten.json). No model runs here.
+SAMPLE_WS = "ws-testfixtures"  # fixture workspace: no users, never shown in the app
+SAMPLE_VISIT, SAMPLE_PHOTO, SAMPLE_RUN = "v-sample-analysis", "e-sample-analysis-photo", "run-sample-analysis"
+SAMPLE_FILE = os.path.join(os.path.dirname(__file__), "sample_data", "tie_old_rotten_analysis.json")
+
+
+async def seed_sample_analysis():
+    """Store the saved sample analysis once. Skips if a real or sample run is already there."""
+    import json
+    if await db.image_analysis_runs.find_one({"uuid": SAMPLE_RUN}):
+        return
+    # 1. Reuse the photo the seed already stored for the ready-to-estimate visit (same bytes, same hash).
+    photo = await db.evidence.find_one({"uuid": "e-seed-ready-photo"})
+    if not photo or not photo.get("storage_path"):
+        return
+    saved = json.load(open(SAMPLE_FILE))
+    sample = {"sample_data": True, "source_file": "eval/tie_fastener/results/img-v1.3.1__p1-tie_old_rotten.json",
+              "note": "Sample data: saved model output from the image evaluation, not a new analysis"}
+    # 2. A photo record in the fixture workspace that points at the stored file.
+    await upsert("evidence", base(SAMPLE_PHOTO, workspace_id=SAMPLE_WS, visit_id=SAMPLE_VISIT, kind="photo", sha256=photo["sha256"],
+                                  size=photo["size"], mime="image/jpeg", filename="tie_old_rotten.jpg", caption=photo.get("caption"),
+                                  upload_state="Verified", storage_path=photo["storage_path"], server_sha256=photo["server_sha256"],
+                                  server_size=photo["server_size"], verified_at=iso(), sample_data=True))
+    # 3. The analysis run, in the same shape jobs.run_image() writes for a real model call.
+    cand_ids = [f"cand-sample-analysis-{i + 1}" for i in range(len(saved["candidates"]))]
+    run = base(SAMPLE_RUN, workspace_id=SAMPLE_WS, visit_id=SAMPLE_VISIT, job_id=None, evidence_id=SAMPLE_PHOTO,
+               photo_sha256=photo["sha256"], provider="sample", model_id=saved["model_id"], prompt_version=saved["prompt_version"],
+               status="Done", image_assessability=saved["image_assessability"], cannot_assess_reason=saved["cannot_assess_reason"],
+               outcome_label=f"{len(cand_ids)} candidate(s) for review", candidates=len(cand_ids), rejected_candidates=saved.get("rejected", []),
+               raw_responses=saved["raw_responses"], candidate_payloads=[], attempts=saved["attempts"], duration_s=saved["duration_s"],
+               error=None, error_stage=None, sample_data=sample)
+    run["created_at"] = saved["ran_at"]  # keep the date the model actually produced this answer
+    await db.image_analysis_runs.insert_one(run)
+    # 4. One review candidate per finding, waiting for a person to confirm, correct or dismiss it.
+    for cid, c in zip(cand_ids, saved["candidates"]):
+        await upsert("visual_candidates", base(cid, workspace_id=SAMPLE_WS, visit_id=SAMPLE_VISIT, evidence_id=SAMPLE_PHOTO,
+                                               photo_sha256=photo["sha256"], run_id=SAMPLE_RUN, source="sample_data", **c,
+                                               region_frame={"kind": "oriented_full"}, raw_output=c, model_id=saved["model_id"],
+                                               prompt_version=saved["prompt_version"], review_state="Pending", decisions=[],
+                                               calibration=None, sample_data=sample))

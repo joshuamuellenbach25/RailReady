@@ -115,6 +115,8 @@ docs/spec/  Product requirements and user journeys, by build phase
 4. `cd mobile && yarn install && yarn start`
 5. Tests: with the API running, `cd backend && pytest api_tests`.
 
+Open `/demo` in the web app to try RailReady without an account. A fresh install has no photo analysis yet, so the seed loads one saved sample from `backend/sample_data/`: the model's answer for the seeded photo from the image evaluation. Each demo finding carries a "Sample data" note. The demo makes no model call and needs no AI key.
+
 AI features need `EMERGENT_LLM_KEY` (or your own adapter) and `RAILREADY_DEPTH_MODEL_PATH` pointing to the downloaded depth model. The app was built on the Emergent platform, and some integrations route through its proxy by default.
 
 ## Team

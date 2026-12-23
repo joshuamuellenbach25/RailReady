@@ -224,7 +224,8 @@ async def inventory(visit_id: str, evidence_id: Optional[str] = None, include_re
                 d = (it.get("decisions") or [None])[-1]
                 hr = d and {"decision": d["action"], "actor": d["actor_id"], "actor_role": d.get("actor_role"), "at": d["at"], "note": d.get("note")}
                 state = REVIEW.get(it["review_state"], it["review_state"])
-                ident = "Saved analysis (copied genuine model run)" if it.get("saved_analysis") else f"Model candidate ({it.get('model_id')})"
+                ident = ("Sample data (saved model output from the image evaluation)" if (it.get("saved_analysis") or {}).get("sample_data")
+                         else "Saved analysis (copied genuine model run)") if it.get("saved_analysis") else f"Model candidate ({it.get('model_id')})"
             else:
                 no += 1
                 obs_id, hr, state = it["uuid"], {"decision": "observed", "actor": it.get("created_by"), "at": it.get("created_at")}, "Confirmed"

@@ -95,12 +95,16 @@ async def _clone_visit(src_vid: str, m: dict, ws: str, uid: str) -> str:
 async def _saved_run():
     """A GENUINE earlier server run (current prompt, with candidates) on the seeded weathered-tie photo."""
     # source of the copied analysis: WS1 or the archived test-fixture workspace (moved there in Phase 8; read-only source, never shown)
-    async for r in db.image_analysis_runs.find({"workspace_id": {"$in": [WS1, "ws-testfixtures"]}, "status": "Done", "saved_analysis": {"$exists": False}}).sort("created_at", -1):
-        if not await db.visual_candidates.count_documents({"run_id": r["uuid"]}):
-            continue
-        e = await db.evidence.find_one({"uuid": r["evidence_id"]})
-        if e and e.get("filename") == "tie_old_rotten.jpg" and e.get("storage_path") and e.get("server_sha256") == r["photo_sha256"]:
-            return r, e
+    # Real runs are tried first. The seeded sample run (sample_data, see seed.seed_sample_analysis) is the
+    # fallback that lets a fresh install start a demo before the photo model has ever run.
+    q = {"workspace_id": {"$in": [WS1, "ws-testfixtures"]}, "status": "Done", "saved_analysis": {"$exists": False}}
+    for is_sample in (False, True):
+        async for r in db.image_analysis_runs.find({**q, "sample_data": {"$exists": is_sample}}).sort("created_at", -1):
+            if not await db.visual_candidates.count_documents({"run_id": r["uuid"]}):
+                continue
+            e = await db.evidence.find_one({"uuid": r["evidence_id"]})
+            if e and e.get("filename") == "tie_old_rotten.jpg" and e.get("storage_path") and e.get("server_sha256") == r["photo_sha256"]:
+                return r, e
     raise HTTPException(503, "No saved analysis available to prepare the demo")
 
 
@@ -126,6 +130,9 @@ async def _ready_job(ws, uid, cust, site, track, sfx):
                                             "issued_at": iso(), "issued_by": "server", "revision": 1}))
     saved = {"label": "Saved analysis", "original_run_id": run["uuid"], "model_id": run["model_id"], "prompt_version": run["prompt_version"],
              "run_at": run["created_at"], "copied_at": iso(), "note": "Genuine earlier server run on these exact photo bytes (sha256 match); no new model call"}
+    if run.get("sample_data"):  # fresh install: the seeded sample (see seed.seed_sample_analysis), labelled as sample data
+        saved.update({"label": "Sample analysis", "sample_data": True, "source_file": run["sample_data"]["source_file"],
+                      "note": run["sample_data"]["note"]})
     m = {run["uuid"]: rid, run["evidence_id"]: pid, run["visit_id"]: vid, run["workspace_id"]: ws}
     await db.image_analysis_runs.insert_one({**remap(run, m), "job_id": None, "saved_analysis": saved})
     cands = await db.visual_candidates.find({"run_id": run["uuid"]}).sort("created_at", 1).to_list(20)

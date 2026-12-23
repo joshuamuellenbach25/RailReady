@@ -37,7 +37,7 @@ ok(jr["engagement_id"] == E and jr["findings_count"] >= 1 and jr["candidate_coun
 rv = dm.get(f"{API}/visits/{RV}/review").json()
 cs = rv["candidates"]
 sa = cs[0].get("saved_analysis") or {}
-ok(sa.get("label") == "Saved analysis" and sa.get("model_id") and sa.get("prompt_version") and sa.get("run_at"), f"REQ-108 saved analysis {sa.get('model_id')} {sa.get('prompt_version')} {sa.get('run_at')}")
+ok(sa.get("label") in ("Saved analysis", "Sample analysis") and sa.get("model_id") and sa.get("prompt_version") and sa.get("run_at"), f"REQ-108 saved analysis {sa.get('model_id')} {sa.get('prompt_version')} {sa.get('run_at')}")
 ok(any(c["review_state"] == "Confirmed" for c in cs) and any(o.get("source_candidate_id") for o in rv["observations"]), "confirmed observation linked to saved candidate")
 ok(dm.get(f"{API}/evidence/{J['ready_to_estimate']['evidence_id']}/content").status_code == 200, "demo photo streams (copied, verified)")
 
