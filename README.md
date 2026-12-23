@@ -9,7 +9,7 @@ A rail foreman can photograph a damaged tie, record a voice note and mark the lo
 One field photo, from the phone to the accepted job. The web app serves both the office and the customer.
 
 ```mermaid
-%%{init: {"themeCSS": "* { filter: none !important; box-shadow: none !important; }", "themeVariables": {"noteBkgColor": "#fff8c5", "noteBorderColor": "#9a6700", "noteTextColor": "#000000"}, "sequence": {"actorFontSize": 18, "messageFontSize": 18, "noteFontSize": 18, "actorMargin": 40, "width": 110, "height": 44, "noteMargin": 8, "boxMargin": 6, "messageMargin": 12, "diagramMarginX": 20, "diagramMarginY": 10, "mirrorActors": true}}}%%
+%%{init: {"themeCSS": "* { filter: none !important; box-shadow: none !important; }", "themeVariables": {"noteBkgColor": "#fff8c5", "noteBorderColor": "#9a6700", "noteTextColor": "#000000"}, "sequence": {"actorFontSize": 17, "messageFontSize": 17, "noteFontSize": 17, "actorMargin": 40, "width": 110, "height": 44, "noteMargin": 8, "boxMargin": 6, "messageMargin": 12, "diagramMarginX": 20, "diagramMarginY": 4, "mirrorActors": true}}}%%
 sequenceDiagram
     participant P as Phone app
     participant S as Server
@@ -18,9 +18,9 @@ sequenceDiagram
     P->>S: upload photo and hash
     Note over S: re-hash matches: Verified,<br/>then AI findings saved<br/>as Pending
     P->>S: submit once every<br/>item is Verified
-    W->>S: office reviews<br/>findings, enters<br/>scope and prices,<br/>publishes
+    W->>S: office reviews<br/>findings, prices<br/>them, publishes
     Note over S,W: office sets the prices,<br/>publishing locks<br/>the version
-    W->>S: customer accepts<br/>by link (token<br/>stored as a hash)
+    W->>S: customer accepts<br/>by hashed-token link
     S-->>W: compare-and-swap:<br/>exactly one<br/>work order
 ```
 
