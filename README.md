@@ -42,7 +42,7 @@ How often does the model flag a tie when the instructions change? The [image ana
 | --- | ---: | ---: |
 | Images flagged for tie deterioration | 14 | 3 |
 | Images flagged for a missing or displaced fastener | 13 | 7 |
-| Images the model could not assess | 4 | 7 |
+| Images the model declined to assess | 4 | 7 |
 | Median time per image | 9.4 s | 8.2 s |
 
 With the revised prompt, the model raised fewer flags and declined to assess more images. Human reviewers still need to check which flags were justified and which defects the model missed. One case worth checking is [wc028](eval/tie_fastener/originals/wc028.jpg), where the earlier prompt flagged a fastener and the revised prompt did not.
@@ -132,4 +132,4 @@ MIT. See `LICENSE`.
 - Depth Anything V2 Small, Apache-2.0: https://huggingface.co/depth-anything/Depth-Anything-V2-Small
 - SuperSplat viewer: https://github.com/playcanvas/supersplat-viewer
 - Evaluation images are Wikimedia Commons files under CC0, PD, CC BY or CC BY-SA. Authors and licenses are listed per row in `eval/tie_fastener/manifest.csv`.
-- The blank work-order layout in `backend/form_templates/` comes from a free public Smartsheet template; source and disclaimer are in `generic_repair_work_order_v1.json`. It is not covered by this repo's MIT license.
+- The blank work-order layout in `backend/form_templates/` comes from a free public Smartsheet template; source and Smartsheet's notice are in `generic_repair_work_order_v1.json`. It is not covered by this repo's MIT license.
