@@ -6,33 +6,29 @@ A rail foreman can photograph a damaged tie, record a voice note and mark the lo
 
 ## How a photo becomes a work order
 
-One field photo, from the phone to the accepted job. Routes are the real API paths in `backend/`.
+One field photo, from the phone to the accepted job. The web app serves both the office and the customer.
 
 ```mermaid
-%%{init: {"sequence": {"noteMargin": 18, "boxMargin": 12, "actorMargin": 70, "messageMargin": 40, "width": 170}}}%%
+%%{init: {"sequence": {"actorFontSize": 18, "messageFontSize": 18, "noteFontSize": 17, "actorMargin": 60, "width": 170, "noteMargin": 16, "boxMargin": 12, "messageMargin": 34, "diagramMarginX": 90, "mirrorActors": false}}}%%
 sequenceDiagram
-    participant F as Foreman<br/>(Expo app)
-    participant API as FastAPI<br/>backend
-    participant AI as Photo<br/>analysis job
-    participant O as Office<br/>(web app)
-    participant C as Customer<br/>(proposal link)
-    participant DB as MongoDB
+    participant P as Phone app
+    participant S as Server
+    participant W as Web app
 
-    Note over F: Offline: photo saved<br/>to SQLite with its<br/>SHA-256, queued<br/>in the outbox
-    F->>API: POST /visits/{id}/evidence, PUT content
-    F->>API: POST /evidence/{id}/verify
-    API->>API: server hash = phone hash?<br/>Verified : Hash mismatch
-    API->>AI: enqueue analysis (verified photos only)
-    AI->>DB: findings saved as candidates, never as facts
-    O->>API: POST /candidates/{id}/decision
-    Note over O,API: A person confirms, corrects or dismisses<br/>every finding before it can be priced
-    O->>API: scope items, lines, POST /engagements/{id}/publish
-    API->>DB: frozen, immutable proposal version
-    O->>API: POST /versions/{id}/share<br/>(link stores only a token hash)
-    C->>API: POST /proposals/{token}/accept
-    API->>DB: compare-and-swap: accept only<br/>if no version is accepted yet
-    API->>DB: work order insert-if-absent<br/>plus unique index
-    API-->>C: accepted, exactly one work order
+    Note over P: Offline: photo file and<br/>its SHA-256 saved,<br/>record marked Queued
+    P->>S: upload photo<br/>and its hash
+    Note over S: re-hash the stored bytes,<br/>match: Verified
+    Note over S: verified photos only:<br/>queue the AI analysis
+    Note over S: AI findings saved as<br/>Pending, never as facts
+    P->>S: manifest, then submit<br/>(refused until<br/>all verified)
+    W->>S: office: confirm, correct<br/>or dismiss each finding
+    W->>S: office: enter scope<br/>and prices, publish
+    Note over S: frozen version, prices<br/>come only from scope<br/>a person enters
+    W->>S: office: share link
+    S-->>W: link, stored only as<br/>a hash of its token
+    W->>S: customer: accept
+    Note over S: compare-and-swap:<br/>latest unexpired version,<br/>none accepted yet
+    S-->>W: exactly one work order<br/>(unique index)
 ```
 
 ## My contribution
