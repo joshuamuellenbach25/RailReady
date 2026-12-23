@@ -21,13 +21,13 @@ sequenceDiagram
     Note over S: verified photos only:<br/>queue the AI analysis
     Note over S: AI findings saved as<br/>Pending, never as facts
     P->>S: manifest, then submit<br/>(refused until<br/>all verified)
-    W->>S: office: confirm, correct<br/>or dismiss each finding
+    W->>S: office: confirm, correct<br/>or dismiss findings
     W->>S: office: enter scope<br/>and prices, publish
-    Note over S: frozen version, prices<br/>come only from scope<br/>a person enters
+    Note over S: frozen version, every<br/>priced line reviewed by<br/>a person, AI findings<br/>never priced
     W->>S: office: share link
     S-->>W: link, stored only as<br/>a hash of its token
     W->>S: customer: accept
-    Note over S: compare-and-swap:<br/>latest unexpired version,<br/>none accepted yet
+    Note over S: compare-and-swap:<br/>latest unexpired version,<br/>none accepted yet,<br/>no changes requested
     S-->>W: exactly one work order<br/>(unique index)
 ```
 
