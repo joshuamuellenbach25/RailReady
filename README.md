@@ -18,10 +18,10 @@ sequenceDiagram
     P->>S: upload photo and hash
     Note over S: re-hash matches: Verified,<br/>then AI findings saved<br/>as Pending
     P->>S: submit, refused until<br/>every item is Verified
-    W->>S: office reviews findings,<br/>enters scope and prices,<br/>publishes
-    Note over S,W: published version is frozen,<br/>AI findings are never priced
-    W->>S: customer accepts by link<br/>(token stored as a hash)
-    S-->>W: compare-and-swap:<br/>exactly one work order
+    W->>S: office reviews<br/>findings, enters<br/>scope and prices,<br/>publishes
+    Note over S,W: published version<br/>is frozen, AI findings<br/>are never priced
+    W->>S: customer accepts<br/>by link (token<br/>stored as a hash)
+    S-->>W: compare-and-swap:<br/>exactly one<br/>work order
 ```
 
 ## My contribution
