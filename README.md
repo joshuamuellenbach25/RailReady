@@ -31,6 +31,37 @@ With the revised prompt, the model raised fewer flags and declined to assess mor
 
 The current review sheet has 37 images, including these 20. The report preserves earlier results for five additional overhead images that have since been archived.
 
+## How a photo becomes a work order
+
+One field photo, from the phone to the accepted job. Routes are the real API paths in `backend/`.
+
+```mermaid
+%%{init: {"sequence": {"noteMargin": 18, "boxMargin": 12, "actorMargin": 70, "messageMargin": 40, "width": 170}}}%%
+sequenceDiagram
+    participant F as Foreman<br/>(Expo app)
+    participant API as FastAPI<br/>backend
+    participant AI as Photo<br/>analysis job
+    participant O as Office<br/>(web app)
+    participant C as Customer<br/>(proposal link)
+    participant DB as MongoDB
+
+    Note over F: Offline: photo saved<br/>to SQLite with its<br/>SHA-256, queued<br/>in the outbox
+    F->>API: POST /visits/{id}/evidence, PUT content
+    F->>API: POST /evidence/{id}/verify
+    API->>API: server hash = phone hash?<br/>Verified : Hash mismatch
+    API->>AI: enqueue analysis (verified photos only)
+    AI->>DB: findings saved as candidates, never as facts
+    O->>API: POST /candidates/{id}/decision
+    Note over O,API: A person confirms, corrects or dismisses<br/>every finding before it can be priced
+    O->>API: scope items, lines, POST /engagements/{id}/publish
+    API->>DB: frozen, immutable proposal version
+    O->>API: POST /versions/{id}/share<br/>(link stores only a token hash)
+    C->>API: POST /proposals/{token}/accept
+    API->>DB: compare-and-swap: accept only<br/>if no version is accepted yet
+    API->>DB: work order insert-if-absent<br/>plus unique index
+    API-->>C: accepted, exactly one work order
+```
+
 ## Demo
 
 https://github.com/user-attachments/assets/731de5a8-39ba-4ec7-b6db-169aa5bf274d
@@ -64,36 +95,6 @@ Field test at mile marker 3, documented in the app.
 - **Repairs, paperwork and invoicing.** Office-started repairs with PO references, generated work-order, invoice and packet PDFs, contract progress packets and an optional invoice email channel.
 - **Video capture and review**, plus a step guide (Capture, Review, Details) and handoff checklists that block submission until required items are answered.
 - **Role scoping.** JWT auth. Foremen, estimators and customers each see only their own routes and data.
-
-## How a photo becomes a work order
-
-One field photo, from the phone to the accepted job. Routes are the real API paths in `backend/`.
-
-```mermaid
-sequenceDiagram
-    participant F as Foreman (Expo app)
-    participant API as FastAPI backend
-    participant AI as Photo analysis job
-    participant O as Office (web app)
-    participant C as Customer (proposal link)
-    participant DB as MongoDB
-
-    Note over F: Offline: photo saved to SQLite with its SHA-256,<br/>queued in the outbox
-    F->>API: POST /visits/{id}/evidence, PUT content
-    F->>API: POST /evidence/{id}/verify
-    API->>API: server hash = phone hash? Verified : Hash mismatch
-    API->>AI: enqueue analysis (verified photos only)
-    AI->>DB: findings saved as candidates, never as facts
-    O->>API: POST /candidates/{id}/decision
-    Note over O,API: A person confirms, corrects or dismisses<br/>every finding before it can be priced
-    O->>API: scope items, lines, POST /engagements/{id}/publish
-    API->>DB: frozen, immutable proposal version
-    O->>API: POST /versions/{id}/share (link stores only a token hash)
-    C->>API: POST /proposals/{token}/accept
-    API->>DB: compare-and-swap: accept only if no version is accepted yet
-    API->>DB: work order insert-if-absent + unique index
-    API-->>C: accepted, exactly one work order
-```
 
 ## Stack
 
