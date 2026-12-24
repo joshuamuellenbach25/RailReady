@@ -1,5 +1,5 @@
 # Phase 5: Camera crash fix + field/office redesign + automatic prep/sync + org policy + contractor checklists
-Version: phase-5. Source: redesign brief (2026-10-24 evening). Builds on Phases 1–4b as delivered (all tested CLEAN). Preserve auth, roles, shared backend, private storage, local drafts, evidence IDs, AI adapters, photo-scene viewer and commercial workflow. Supersedes: manual "Prepare for offline" gate and per-visit Granted/Denied/Unknown selection on capture.
+Version: phase-5. Source: redesign brief (2026-10-24 evening). Builds on Phases 1-4b as delivered (all tested CLEAN). Preserve auth, roles, shared backend, private storage, local drafts, evidence IDs, AI adapters, photo-scene viewer and commercial workflow. Supersedes: manual "Prepare for offline" gate and per-visit Granted/Denied/Unknown selection on capture.
 
 ## Order of work
 1 camera/recording crash + data safety -> 2 automatic prep/connectivity/policy inheritance -> 3 navigation + capture layout -> 4 checklist templates + adaptive review -> 5 remaining mobile/office screens -> 6 regression.
@@ -33,11 +33,11 @@ Organization processing policy
 - REQ-207 [always] The system shall remove the Granted/Denied/Unknown controls from the capture screen.
 - REQ-208 [always] The system shall let only admin (configuration) roles change organization policy.
 - REQ-209 [always] The system shall preserve existing per-visit Denied/Unknown values as restrictions, not convert them to Granted. (interpreted: migration)
-- REQ-210 [unwanted] If effective policy blocks processing, then the system shall show a compact message "Analysis not enabled for this site – contact your admin" and keep manual capture/review.
+- REQ-210 [unwanted] If effective policy blocks processing, then the system shall show a compact message "Analysis not enabled for this site, contact your admin" and keep manual capture/review.
 - REQ-211 [always] The system shall recheck effective policy when each job executes.
 - REQ-212 [always] The system shall seed a fictional demo site with processing allowed by policy.
 Checklist templates
-- REQ-213 [always] The system shall seed versioned editable templates "Tie replacement", "Fastener repair", "Pavement/track-edge repair", "General observation", labelled "Sample contractor template – not a validated engineering standard".
+- REQ-213 [always] The system shall seed versioned editable templates "Tie replacement", "Fastener repair", "Pavement/track-edge repair", "General observation", labelled "Sample contractor template, not a validated engineering standard".
 - REQ-214 [always] The system shall define per template field: applicability, unit, conditional questions, stage (capture/handoff/pricing), allowed Unknown/Defer/Not applicable, and confirming role.
 - REQ-215 [event] When an inspection starts, the system shall assign a default template from site/work type, changeable visibly by estimator/admin.
 - REQ-216 [event] When an authorized user edits a template, the system shall create a new version without rewriting active inspections or issued documents.
@@ -53,7 +53,7 @@ Review (mobile)
 - REQ-225 [always] The system shall show blockers next to the relevant item rather than silently disabling controls.
 Design (both frontends)
 - REQ-226 [always] The system shall use tokens: canvas #F3F4F4, surface #FFFFFF, text #202428, secondary #59636B, border #D9DEE2, nav #22272B, action #B32624; teal only for scene selection; status = text + line icon.
-- REQ-227 [always] The system shall use system sans; mobile body 16, secondary 13–14, titles 22–24; 8px rhythm; 6–8px radii; 1px separators; controls 44–48px (capture 52–56px).
+- REQ-227 [always] The system shall use system sans; mobile body 16, secondary 13-14, titles 22-24; 8px rhythm; 6-8px radii; 1px separators; controls 44-48px (capture 52-56px).
 - REQ-228 [always] The system shall keep hashes, byte counts, receipts and model metadata out of default views, available under Evidence details / Sync details.
 - REQ-229 [always] The system shall use the terms Inspection, Start inspection, Resume inspection, Review inspection, Saved on device, Synced, Processing, Needs review.
 - REQ-230 [always] The system shall place Sign out in an account menu.

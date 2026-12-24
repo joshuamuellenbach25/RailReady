@@ -1,5 +1,5 @@
 # Phase 4: Inspection workspace, photo-derived scenes, landing refresh, business-rule corrections
-Version: phase-4. Context: docs/spec/overview.md. Source: research handoff of 2026-10-24. Builds on Phases 1–3 as delivered: shared FastAPI backend (backend), Expo app (mobile), React web (frontend), JWT, MongoDB, Emergent object storage, Claude Sonnet 5.5 image adapter img-v1.3.1, demo sessions.
+Version: phase-4. Context: docs/spec/overview.md. Source: research handoff of 2026-10-24. Builds on Phases 1-3 as delivered: shared FastAPI backend (backend), Expo app (mobile), React web (frontend), JWT, MongoDB, Emergent object storage, Claude Sonnet 5.5 image adapter img-v1.3.1, demo sessions.
 
 ## Goal
 Every ordinary foreman photo gets its own private interactive photo-derived 3D view (server Depth Anything V2 Small ONNX relative depth -> coloured Gaussian samples -> SuperSplat viewer) inside an authenticated web inspection workspace at /office/visits/:id/scene, with inventory <-> marker <-> evidence selection tied to the same finding IDs. The marketing entry page is refreshed. Business-rule corrections and test-found polish land. No deployment, no external sharing.
@@ -22,7 +22,7 @@ Scene pipeline (backend)
 - REQ-126 [unwanted] If the model artifact hash does not match the recorded hash, then the system shall mark scenes "Model unavailable" with the mismatch reason.
 - REQ-127 [always] The system shall persist scene states Queued, Processing, Ready, Failed, Unsupported with bounded recoverable retries.
 - REQ-128 [unwanted] If depth processing fails, then the system shall keep upload, receipt, image analysis and original-photo review unaffected.
-- REQ-129 [unwanted] If a photo format is unsupported (e.g. HEIC without converter), then the system shall show "Unsupported photo format – view original or upload JPEG/PNG" keeping the original.
+- REQ-129 [unwanted] If a photo format is unsupported (e.g. HEIC without converter), then the system shall show "Unsupported photo format, view original or upload JPEG/PNG" keeping the original.
 - REQ-130 [always] The system shall give each photo its own scene id, revision, source hash and anchors.
 - REQ-131 [event] When a candidate or observation has a validated normalized region on a photo with a Ready scene, the system shall create an anchor at the region centre projected through that photo's estimated depth with location_basis "single_photo_estimated_depth".
 - REQ-132 [unwanted] If an anchor cannot be placed, then the system shall keep the finding listed as "Unplaced" with a reason.
@@ -32,7 +32,7 @@ Scene pipeline (backend)
 - REQ-136 [event] When a scene is regenerated, the system shall create a new scene revision leaving old anchors bound to the old revision.
 - REQ-137 [always] The system shall serve scene assets, crops and originals only to authorized actors of the parent workspace via short-lived scoped access.
 Inspection workspace (web)
-- REQ-138 [always] The system shall show /office/visits/:id/scene with top bar (product, breadcrumb, Original photo, Markers, Reset view), provenance strip, left inventory (~190px), centre scene (510–640px tall), right evidence drawer (230–300px) and footer (source filename, scene revision/mode).
+- REQ-138 [always] The system shall show /office/visits/:id/scene with top bar (product, breadcrumb, Original photo, Markers, Reset view), provenance strip, left inventory (~190px), centre scene (510-640px tall), right evidence drawer (230-300px) and footer (source filename, scene revision/mode).
 - REQ-139 [always] The system shall display "AI-estimated depth. Geometry and scale unverified." whenever a photo-derived scene is shown.
 - REQ-140 [event] When the user clicks a scene marker, the system shall select the same finding row and its evidence.
 - REQ-141 [event] When the user clicks an inventory row, the system shall highlight its marker and restore its authored view.
@@ -57,7 +57,7 @@ Business corrections / polish
 - REQ-158 [unwanted] If an each-priced tie line quantity is not a whole positive number, then the system shall reject it with a field error.
 - REQ-159 [event] When a customer media request arrives, the system shall revalidate token validity and revocation for that request.
 - REQ-160 [event] When area-photo analysis runs on a visit photo without a finding, the system shall create candidates that a human review creates or links to a finding.
-- REQ-161 [unwanted] If object storage returns a transient error during demo session creation, then the system shall retry up to 2 times and otherwise return 503 "Demo setup temporarily unavailable – try again".
+- REQ-161 [unwanted] If object storage returns a transient error during demo session creation, then the system shall retry up to 2 times and otherwise return 503 "Demo setup temporarily unavailable, try again".
 - REQ-162 [state] While a work-order save is in flight, the system shall disable its planning controls.
 
 ## Quality requirements

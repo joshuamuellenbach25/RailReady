@@ -26,11 +26,11 @@ sequenceDiagram
 
 ## My contribution
 
-Karthik Reddy Pagilla and I built RailReady for the construction track at VibeCon 2026. I [built map-based inspections, work orders, invoices and handoff checklists](https://github.com/joshuamuellenbach25/RailReady/commit/c35682e6c48813e25b946568ffb2b3e0244c3d46), field-tested the rail map and capture screen on San Francisco track, wrote the pitch and open-sourced the project.
+Karthik Reddy Pagilla and I built RailReady for the construction track at VibeCon 2026. It takes a rail repair crew from one damage photo to a 3D scene, a priced estimate, a work order and an invoice. I [built the Expo phone app, React office app and Python API](https://github.com/joshuamuellenbach25/RailReady/commit/c35682e6c48813e25b946568ffb2b3e0244c3d46), field-tested it on San Francisco rail track, wrote the pitch and open-sourced the project.
 
 ## How the image review works
 
-1. **Find possible damage.** The [photo pipeline](backend/photo_pipeline.py) locates track components and examines each one in the context of the whole photo.
+1. **Find damage candidates.** The [photo pipeline](backend/photo_pipeline.py) locates track components and examines each one in the context of the whole photo.
 2. **Keep findings tied to the photo.** The [3D processor](backend/photo_scene_processor.py) runs Depth Anything V2 Small with ONNX Runtime to estimate relative depth from one photo. It builds a 3D scene from colored points called Gaussian splats. A reviewer can trace a marker back to the original photo.
 3. **Ask for a decision.** The [review screen](frontend/src/components/rr/CandidateCard.jsx) lets the reviewer confirm, correct or dismiss a suggestion. The [API](backend/routes_ai.py) records the decision.
 

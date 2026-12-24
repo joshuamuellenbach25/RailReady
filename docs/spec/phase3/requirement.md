@@ -1,5 +1,5 @@
 # Phase 3: Web frontend (public demo) on the shared backend
-Version: phase-3. Context: docs/spec/overview.md (F-18..F-20, F-21). Builds on the Phase 1–2 backend (backend, OpenAPI at /api/openapi.json) and Expo app (mobile) as delivered. Web app lives in frontend (React). Same auth, DB, object storage, pricing/gates, no frontend copies of business rules.
+Version: phase-3. Context: docs/spec/overview.md (F-18..F-20, F-21). Builds on the Phase 1-2 backend (backend, OpenAPI at /api/openapi.json) and Expo app (mobile) as delivered. Web app lives in frontend (React). Same auth, DB, object storage, pricing/gates, no frontend copies of business rules.
 
 ## Goal
 A visitor opens the public website in a fresh browser, starts an isolated demo session, and completes jobs -> evidence/findings -> estimate -> proposal/contract -> customer acceptance -> work order on desktop layouts, using the same persisted records the mobile app reads/writes.
@@ -9,7 +9,7 @@ A visitor opens the public website in a fresh browser, starts an isolated demo s
 - REQ-98 [event] When a visitor taps Open demo workspace, the system shall create an isolated demo session with new IDs and sign the visitor in to it.
 - REQ-99 [always] The system shall restrict a demo session to its own fictional records.
 - REQ-100 [event] When a visitor taps Reset demo, the system shall create a new isolated session leaving prior sessions' history intact.
-- REQ-101 [unwanted] If demo session creation exceeds its rate limit, then the system shall show "Too many demo sessions – try again in a minute".
+- REQ-101 [unwanted] If demo session creation exceeds its rate limit, then the system shall show "Too many demo sessions, try again in a minute".
 - REQ-102 [always] The system shall support staff sign-in on web with the same seeded accounts and server-resolved roles.
 - REQ-103 [always] The system shall show `/office/jobs` listing each job's customer/site, visit status, findings count, estimate status, proposal version, contract status and work order.
 - REQ-104 [always] The system shall show `/office/inbox` with Submitted visits separate from draft transfers.

@@ -1,4 +1,4 @@
-# Phase 4b: Photo-derived 3D viewer: reference-processor adoption + viewer hardening (V01–V15)
+# Phase 4b: Photo-derived 3D viewer: reference-processor adoption + viewer hardening (V01-V15)
 Version: phase-4b. Builds on Phase 4: existing routes /api/visits/{id}/scenes, /api/evidence/{id}/scene, /api/scenes/{id}/asset, /api/visits/{id}/inventory, /api/inventory-items/{id}/crop, PUT /api/anchors/{id}; web /office/visits/:id/scene (SceneViewer.jsx, PhotoView.jsx, Inventory.jsx, EvidenceDrawer.jsx, MoveAnchor.jsx); supersplat-viewer 1.41.0 + playcanvas 2.23.3 already pinned; model verified at models/depth-anything-v2-small.
 
 ## Deltas to implement (adapt names to existing code; keep old routes as aliases; record a mapping)
@@ -29,6 +29,6 @@ Viewer (web)
 - REQ-183 [unwanted] If a signed asset URL expires, then the system shall refresh the descriptor once and reload the same asset without regeneration.
 - REQ-184 [always] The system shall constrain orbit/pan/zoom near the capture viewpoint so the camera can't pass through the surface or view a fabricated rear.
 
-## Acceptance (V01–V15 = journeys file)
+## Acceptance (V01-V15 = journeys file)
 Q-29 Tag: Pin.Projection | Scale: CSS px error at reset beyond half-sample tolerance, DPR 1 and 2, wide + tall | Must: 2 | Plan: 1
 Q-30 Tag: Scene.Size | Scale: PLY MB for 384 sampling | Must: 16 | Plan: 8.3

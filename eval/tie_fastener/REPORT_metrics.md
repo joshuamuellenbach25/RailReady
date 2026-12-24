@@ -1,4 +1,4 @@
-# Tie/fastener image evaluation — REPORT
+# Tie/fastener image evaluation, REPORT
 
 Lock: 37 locked_test items, locked_at 2026-10-24T22:43:45Z (before any revised-prompt run on them). Prompts: img-v1.2-reconstructed, img-v1.3.1. Model: claude-sonnet-5-5.
 Human-reviewed rows: 0 of 42. Unreviewed rows are UNKNOWN and excluded from metrics.

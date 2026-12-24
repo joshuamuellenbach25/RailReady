@@ -9,7 +9,7 @@
 - JRN-117 steps: second source says 10. expected: both sources shown; asks which is authoritative; publish blocked until resolved.
 - JRN-118 steps: pavement inspection note "Missing pavement beside the rail at this location; area and depth not measured." expected: Pavement template questions (area+unit, depth/spec, material, responsibility, access); unknowns recordable; no tie package; estimator uses manual lines.
 - JRN-119 steps: Ask estimator on missing spec with reason. expected: item stays unresolved with reason; field handoff allowed; publish still blocked "Specification missing".
-- JRN-120 steps: site with blocked policy; capture photo/note. expected: capture + sync work; "Analysis not enabled for this site – contact your admin"; zero provider calls.
+- JRN-120 steps: site with blocked policy; capture photo/note. expected: capture + sync work; "Analysis not enabled for this site, contact your admin"; zero provider calls.
 - JRN-121 steps: demo site (policy allows). expected: analysis runs automatically; Details shows "Analysis enabled by your organization".
 - JRN-122 steps: foreman tries to change policy via API. expected: 403.
 - JRN-123 steps: legacy visit with Denied/Unknown permission. expected: still blocked after migration.

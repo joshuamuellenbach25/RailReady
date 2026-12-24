@@ -38,8 +38,8 @@ Roles, workspace and scope are always resolved server-side.
 | F-18 | Web frontend on same backend: jobs, visit review, candidates, estimate, contracts list/detail/print, proposals, work orders; browser file upload fallback | estimator/visitor | 3 |
 | F-19 | Public `/` + `/demo` entry, Open demo workspace creates isolated fictional session; test login | visitor | 3 |
 | F-20 | Customer page `/p/:token` and printable proposal/contract HTML | customer | 3 |
-| F-21 | Audit events, effort counters (capture/review time, clarification calls, corrections, repeat visit) | estimator | 1–3 |
-| F-23 | Jev fast text decisions: urgent-concern flag, suspicious-instruction flag, departure-answer check (Phase 1); change-request topic (Phase 2) | foreman/estimator | 1–2 |
+| F-21 | Audit events, effort counters (capture/review time, clarification calls, corrections, repeat visit) | estimator | 1-3 |
+| F-23 | Jev fast text decisions: urgent-concern flag, suspicious-instruction flag, departure-answer check (Phase 1); change-request topic (Phase 2) | foreman/estimator | 1-2 |
 | F-24 | Per-photo AI-estimated depth scene + anchors (location_basis single_photo_estimated_depth), private assets | estimator | 4 |
 | F-25 | Web inspection workspace /office/visits/:id/scene (inventory <-> markers <-> evidence drawer) | estimator/visitor | 4 |
 | F-26 | Marketing entry refresh + business-rule corrections (whole tie counts, per-request token revalidation, area-photo analysis) | visitor/estimator | 4 |
@@ -55,7 +55,7 @@ Roles, workspace and scope are always resolved server-side.
 ## UI/UX Rules
 - Large field controls, 360px layouts, keyboard/focus/labels, non-color status cues, high contrast. Industrial, plain, no marketing fluff.
 - Truthful states always: "Saved on this device" != "Backed up to server" != "Processed". Upload state and AI state shown separately.
-- Never "Track clear" / "No defect": use "No candidate identified in this image". Poor view -> "Cannot assess – request closer photo".
+- Never "Track clear" / "No defect": use "No candidate identified in this image". Poor view -> "Cannot assess, request closer photo".
 - Urgent concern shows configured escalation text + "Saving does not notify anyone."
 - Sample/illustrative labels on seeded terms, rates and agreement template. Labeled "Saved analysis" for any pre-recorded genuine output.
 - Preserve user inputs on any failure.

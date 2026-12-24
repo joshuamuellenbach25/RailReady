@@ -12,7 +12,7 @@
 - JRN-95 steps: confirm a candidate in the drawer; open its estimate link and return. expected: review persists after reload; selection restored; no duplicated repair quantity.
 - JRN-96 steps: a candidate whose region can't be placed (unlocalized). expected: listed "Unplaced" with reason; evidence still viewable.
 - JRN-97 steps: force depth failure (fault injection) then Retry. expected: scene "Failed" with reason + Retry; original photo, candidates and review usable; retry succeeds without reupload.
-- JRN-98 steps: upload a HEIC (or unsupported) file. expected: "Unsupported photo format – view original or upload JPEG/PNG"; original retained.
+- JRN-98 steps: upload a HEIC (or unsupported) file. expected: "Unsupported photo format, view original or upload JPEG/PNG"; original retained.
 - JRN-99 steps: disable WebGL (or simulate context failure). expected: "Graphics unavailable" with evidence-only view; review still works.
 - JRN-100 steps: other-workspace user or no auth requests scene asset / crop / original URL; reuse an expired short-lived asset URL. expected: 404/401/403; no bytes returned.
 - JRN-101 steps: type in a search/notes field inside the workspace and press W/A/S/D/arrows. expected: text typed; camera does not move.
@@ -21,6 +21,6 @@
 - JRN-104 steps: open `/` in a fresh browser. expected: nav How it works / What it handles / Example job / Contact; hero "Run the track work. Keep the business moving."; "View example job" + "Discuss your workflow"; prototype-stage label; illustrative job labelled "Illustrative example, fictional data. No live transaction."; "Open demo workspace" and "Staff sign in" reachable; no gradients/animated counters.
 - JRN-105 steps: enter tie each-priced quantity 8.5. expected: field error "Whole number required"; 8 accepted.
 - JRN-106 steps: revoke a link while the customer page is open, then load another photo on it. expected: media request denied.
-- JRN-107 steps: create demo session while object storage blips. expected: retried; otherwise 503 "Demo setup temporarily unavailable – try again", never a raw 500.
+- JRN-107 steps: create demo session while object storage blips. expected: retried; otherwise 503 "Demo setup temporarily unavailable, try again", never a raw 500.
 - JRN-108 steps: on work order select crew and immediately tap access next. expected: controls disabled while saving; no 409 for the user.
 - JRN-109 steps: full regression: estimate -> publish -> customer accept (and duplicate accept, refresh) on web. expected: exactly one work order; immutable proposal/agreement unchanged.

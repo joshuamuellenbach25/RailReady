@@ -30,7 +30,7 @@ A foreman signs in on the Expo app, prepares a visit online, captures photos/aud
 - REQ-23 [unwanted] If image analysis fails or the provider is unavailable, then the system shall show the stage "Failed" with Retry processing while Add observation manually stays available.
 - REQ-24 [always] The system shall store with each candidate the photo UUID/hash, normalized region or "unlocalized", category, visible reason, assessability, uncertainty text, raw model output, model id and prompt version.
 - REQ-24a [always] The system shall limit automatic candidate categories to "possible missing/displaced fastener" and "visible tie-surface deterioration". (interpreted from rev 4.2 §7)
-- REQ-24b [unwanted] If the fastening location is not sufficiently visible, then the system shall mark the candidate "Cannot assess – request closer photo".
+- REQ-24b [unwanted] If the fastening location is not sufficiently visible, then the system shall mark the candidate "Cannot assess, request closer photo".
 - REQ-25 [unwanted] If a candidate region is out of bounds or the output is malformed, then the system shall reject that candidate and record the failure.
 - REQ-26 [always] The system shall label a photo with no candidate "No candidate identified in this image".
 - REQ-27 [event] When a reviewer taps Confirm, Correct, Dismiss or Request closer photo, the system shall record the decision with actor, time and candidate revision.
@@ -48,9 +48,9 @@ A foreman signs in on the Expo app, prepares a visit online, captures photos/aud
 - REQ-39 [event] When a different user signs in on the same device, the system shall hide the previous user's unsynced drafts.
 - REQ-40 [always] The system shall serve its API contract at /api/openapi.json.
 - REQ-41 [event] When a note or transcript is saved on the server, the system shall run a Jev yes/no urgent-concern check and store the result with model id.
-- REQ-42 [event] When the urgent-concern check returns yes, the system shall show "Possible urgent concern – check escalation procedure" with the configured escalation instruction and "Saving does not notify anyone." (interpreted: lowest priority; may be deferred if Phase 1 runs late)
+- REQ-42 [event] When the urgent-concern check returns yes, the system shall show "Possible urgent concern, check escalation procedure" with the configured escalation instruction and "Saving does not notify anyone." (interpreted: lowest priority; may be deferred if Phase 1 runs late)
 - REQ-43 [event] When a note or transcript is saved on the server, the system shall run a Jev yes/no check for embedded instructions to the app.
-- REQ-44 [event] When the embedded-instruction check returns yes, the system shall show "Contains instructions – treated as untrusted text" to staff.
+- REQ-44 [event] When the embedded-instruction check returns yes, the system shall show "Contains instructions, treated as untrusted text" to staff.
 - REQ-45 [event] When a departure question is answered by typing, the system shall run a Jev relevance score on the answer against the question.
 - REQ-46 [event] When the answer relevance score is low, the system shall set that field to "Needs review" with "Answer may not address the question".
 - REQ-47 [always] The system shall never change scope, quantity, price, readiness rule, role or confirmation from a Jev result.

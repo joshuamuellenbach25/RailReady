@@ -1,4 +1,4 @@
-# Tie / fastener image evaluation set — REPORT
+# Tie / fastener image evaluation set, REPORT
 
 Generated 2026-10-24.
 Detailed per-split counts: `REPORT_metrics.md` (regenerate with `python tools/report.py` after labelling).

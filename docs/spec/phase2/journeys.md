@@ -16,7 +16,7 @@
 - JRN-44 steps: Validate a draft on v-seed-pinecrest with unresolved 8 vs 10. expected: blocker "Unresolved discrepancy: repair quantity"; Publish disabled.
 - JRN-45 steps: Validate with an unreviewed line, no selected photo, expiry in the past. expected: each listed as a blocker.
 - JRN-46 steps: include a Not inspected area and a Further assessment observation. expected: shown distinctly with reasons; no quantities or charges for them.
-- JRN-47 steps: open Agreement preview. expected: populated agreement labeled "Illustrative sample – not contractor-approved terms" with all required variables filled from estimate.
+- JRN-47 steps: open Agreement preview. expected: populated agreement labeled "Illustrative sample, not contractor-approved terms" with all required variables filled from estimate.
 - JRN-48 steps: clear contractor legal identity / edit payment terms without review / change price after preview. expected: issue blocked naming the missing variable / "Unreviewed term edit" / "Stale price".
 - JRN-49 steps: publish a clean draft. expected: "Version 1 published"; snapshot hash and agreement document hash shown; contract status Issued.
 - JRN-50 steps: retry publish with same draft revision + key. expected: same version 1, no version 2.

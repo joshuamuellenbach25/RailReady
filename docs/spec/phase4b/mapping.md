@@ -4,7 +4,7 @@ Processor module: `backend/photo_scene_processor.py`, built from a reference imp
 
 | Reference interface | RailReady implementation |
 |---|---|
-| decode/validate (JPEG/PNG/WEBP, single frame, <=20 MiB, <=32 MP, min side >=32, no transparency, MAX_IMAGE_PIXELS=32e6, LOAD_TRUNCATED_IMAGES=False, DecompressionBombWarning->error) | `P.decode(data)` -> (oriented RGB, {format, exif_orientation 1–8, raw_w/h, oriented_w/h}); raises `UnsupportedImage` (code `unsupported`) |
+| decode/validate (JPEG/PNG/WEBP, single frame, <=20 MiB, <=32 MP, min side >=32, no transparency, MAX_IMAGE_PIXELS=32e6, LOAD_TRUNCATED_IMAGES=False, DecompressionBombWarning->error) | `P.decode(data)` -> (oriented RGB, {format, exif_orientation 1-8, raw_w/h, oriented_w/h}); raises `UnsupportedImage` (code `unsupported`) |
 | exif_transpose once | inside `P.decode` |
 | model input 518 / ×14 / BICUBIC / ImageNet / NCHW | `P.model_input(oriented)` |
 | ONNX session (CPUExecutionProvider, intra_op=min(4,cpu)), 2D finite output | `P.DepthSession(path).infer(x)`. One session per process (`scenes.PROC_SESSION`), loaded at startup by `scenes.prepare_model()`. Depth job concurrency is 1 |

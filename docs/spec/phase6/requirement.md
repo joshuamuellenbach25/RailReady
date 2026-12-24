@@ -1,5 +1,5 @@
 # Phase 6: Pueblo Rail Components dataset import, baseline, training, empirical calibration
-Version: phase-6. Source: "complete Pueblo dataset, training support and empirical calibration" brief (2026-10-24). Builds on Phases 1–5. Staff-only; private research/calibration use (CC BY-NC-SA 4.0; commercial/public permission UNKNOWN).
+Version: phase-6. Source: "complete Pueblo dataset, training support and empirical calibration" brief (2026-10-24). Builds on Phases 1-5. Staff-only; private research/calibration use (CC BY-NC-SA 4.0; commercial/public permission UNKNOWN).
 
 ## Source contract (must match exactly)
 - Kaggle elvin1233/rail-components v1. ZIP https://www.kaggle.com/api/v1/datasets/download/elvin1233/rail-components, 500370877 bytes, sha256 af60904318e2a6e5f8f136fd2064ac7a00d04cb231a41c831e513c2cac209a83; 2102 members, 519538936 bytes uncompressed; prefix "Rail Components Dataset/" + annotations/train.json, annotations/val.json, train/*.jpg, val/*.jpg.
@@ -21,7 +21,7 @@ Version: phase-6. Source: "complete Pueblo dataset, training support and empiric
 - REQ-242 [always] The system shall restrict all calibration APIs and dataset image fetches to staff of the owning workspace.
 - REQ-243 [always] The system shall never create customer visits, findings, decisions or repair quantities from dataset images or labels.
 - REQ-244 [event] When a baseline run starts, the system shall send up to 48 source-train images (mix of Good/Bad ties, spikes/bolts, clips) as real bytes to the existing vision adapter with labels, revealing filenames and overlays withheld, saving raw responses before parsing.
-- REQ-245 [state] While the image-call budget is at its cap, the system shall block further provider runs with "Image-call budget reached – admin approval needed". (interpreted: existing 150-call budget)
+- REQ-245 [state] While the image-call budget is at its cap, the system shall block further provider runs with "Image-call budget reached, admin approval needed". (interpreted: existing 150-call budget)
 - REQ-246 [always] The system shall lock source val (500) as the final test, unused for prompts, training, calibration fitting or threshold selection.
 - REQ-247 [always] The system shall derive fit and calibration partitions only from source train with immutable membership, provisional near-duplicate/sequence grouping, and quarantine of groups overlapping test.
 - REQ-248 [always] The system shall apply augmentation only to the fit partition with recorded seed and transforms.
@@ -31,9 +31,9 @@ Version: phase-6. Source: "complete Pueblo dataset, training support and empiric
 - REQ-252 [event] When a profile is fitted, the system shall use only calibration-partition records with Platt scaling on logit scores and store a, b, bindings and memberships.
 - REQ-253 [unwanted] If numeric scores, class support or reviewed independence are insufficient, then the system shall keep calibrated_probability null with the reason.
 - REQ-254 [always] The system shall report precision, recall, false alerts, misses, confusion counts, abstentions, assessable coverage, Brier and reliability bins/ECE with denominators, and label supplied-box classification separately from end-to-end detection.
-- REQ-255 [event] When a profile is activated, the system shall record the actor and apply it only to new runs within its declared task/class/domain, labelled "Pueblo source-domain calibration – not field-validated elsewhere".
+- REQ-255 [event] When a profile is activated, the system shall record the actor and apply it only to new runs within its declared task/class/domain, labelled "Pueblo source-domain calibration, not field-validated elsewhere".
 - REQ-256 [always] The system shall mark SF validation UNKNOWN until separately sourced reviewed SF images are evaluated.
-- REQ-257 [always] The system shall state "No Bad rail labels – broken-rail sensitivity unsupported" for category rail.
+- REQ-257 [always] The system shall state "No Bad rail labels, broken-rail sensitivity unsupported" for category rail.
 
 ## Quality requirements
 Q-37 Tag: Import.Completeness | Scale: images/JSON/annotations verified vs contract | Must: 2100/2/43545 | Plan: same

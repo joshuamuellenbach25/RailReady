@@ -27,7 +27,7 @@ Money (server-authoritative, exact decimal, USD)
 - REQ-66 [unwanted] If a line has zero selling price, then the system shall require explicit estimator review of it.
 - REQ-67 [always] The system shall display the configured tax treatment text, not an automatic "Taxes not included" label.
 Agreement packet
-- REQ-68 [always] The system shall seed agreement template v1 labeled "Illustrative sample – not contractor-approved terms" with required variables: contractor legal identity, customer/site, proposal/version, scope, quantities, total/currency/tax treatment, schedule wording, assumptions/exclusions, payment terms, validity, acceptance wording.
+- REQ-68 [always] The system shall seed agreement template v1 labeled "Illustrative sample, not contractor-approved terms" with required variables: contractor legal identity, customer/site, proposal/version, scope, quantities, total/currency/tax treatment, schedule wording, assumptions/exclusions, payment terms, validity, acceptance wording.
 - REQ-69 [event] When the estimator opens Agreement preview, the system shall render the populated agreement beside the estimate.
 - REQ-70 [unwanted] If a required variable is missing, the price/scope is stale, or term edits are unreviewed, then the system shall block issue with the named blocker.
 Publish

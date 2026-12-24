@@ -1,4 +1,4 @@
-# Phase 4b journeys (V01–V15)
+# Phase 4b journeys (V01-V15)
 - V01 steps: two different rail photos, one newly uploaded through existing upload controls. expected: photo-specific geometry/colors; distinct source + scene hashes; no fixed scene.
 - V02 steps: zero-finding photo; finding without box. expected: renders with empty list; boxless finding "Unplaced", no invented geometry/detections.
 - V03 steps: landscape, portrait, EXIF-rotated photos; numeric test of all 8 orientation transforms. expected: photo/crop/box/pin coordinates match; transforms numerically correct.

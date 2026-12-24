@@ -6,7 +6,7 @@
 - JRN-71 steps: tap Reset demo. expected: new session with new job ids; earlier session's decisions still exist server-side.
 - JRN-72 steps: open a job -> visit review. expected: photos with highlighted candidate boxes, visible reason/uncertainty, model id + prompt version, "Saved analysis" label where prepared; transcript, proposed fields with excerpts, discrepancies, Not inspected areas.
 - JRN-73 steps: confirm one candidate, dismiss another on web. expected: decisions persist after reload; dismissed one stays in staff history; mobile app shows the same decisions for that job.
-- JRN-74 steps: upload a rail photo file on web into a draft visit and sync. expected: Verified + receipt; real image analysis runs and shows a candidate or "No candidate identified in this image" / "Cannot assess – request closer photo".
+- JRN-74 steps: upload a rail photo file on web into a draft visit and sync. expected: Verified + receipt; real image analysis runs and shows a candidate or "No candidate identified in this image" / "Cannot assess, request closer photo".
 - JRN-75 steps: open estimate, preview tie package, add it, review lines, add a manual line. expected: server totals shown; origins visible; same numbers as API/mobile.
 - JRN-76 steps: open agreement preview; Validate. expected: illustrative label, populated variables; blockers listed if any; Publish disabled while blocked.
 - JRN-77 steps: publish; open contract detail; print. expected: version 1, contract Issued with template + document hash; print HTML legible, no internal data.
