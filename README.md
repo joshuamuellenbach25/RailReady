@@ -26,7 +26,7 @@ sequenceDiagram
 
 ## My contribution
 
-Karthik Reddy Pagilla and I built RailReady for the construction track at VibeCon 2026. I field-tested the rail map and capture screen on San Francisco track, wrote the pitch, and kept building: I [built map-based inspections, work orders, invoices and handoff checklists](https://github.com/joshuamuellenbach25/RailReady/commit/c35682e6c48813e25b946568ffb2b3e0244c3d46) and open-sourced the project.
+Karthik Reddy Pagilla and I built RailReady for the construction track at VibeCon 2026. I [built map-based inspections, work orders, invoices and handoff checklists](https://github.com/joshuamuellenbach25/RailReady/commit/c35682e6c48813e25b946568ffb2b3e0244c3d46), field-tested the rail map and capture screen on San Francisco track, wrote the pitch and open-sourced the project.
 
 ## How the image review works
 
@@ -61,7 +61,7 @@ The demo covers the pitch, field capture and office review. [Open the MP4](docs/
 | --- | --- |
 | <img src="docs/media/phone-capture.jpg" width="300" alt="Phone app capture screen with photo, video, voice note, measurement and location buttons"> | <img src="docs/media/phone-departure-check.jpg" width="300" alt="Departure check asking where the work is, with an answer field"> |
 
-**Office review.** The model marks a possible damaged tie and a rail joint on the photo. Each finding waits as "Does this look right?" until a person confirms it. Details from voice notes fill the checklist.
+**Office review.** The model marks a damaged tie and a rail joint on the photo. Each finding waits as "Does this look right?" until a person confirms it. Details from voice notes fill the checklist.
 
 ![Office review screen with photo markers, pending findings and checklist values from voice notes](docs/media/web-review.jpg)
 

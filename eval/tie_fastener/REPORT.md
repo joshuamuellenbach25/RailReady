@@ -40,7 +40,7 @@ Excluded after the contact-sheet triage (kept in the manifest as `excluded_out_o
 - Latency (s, p50/p95):
   - locked primary: v1.2 9.4/22.2, v1.3.1 8.2/15.9
   - locked supplementary: v1.2 8.8/14.1, v1.3.1 6.9/15.4
-- Cost: UNKNOWN (the provider wrapper reports none).
+- Cost: not reported by the provider wrapper.
 
 ## Results: labelled metrics
 **Human-reviewed rows: 0 of 42.** False alerts, misses, abstention correctness and highlight IoU come from human labels, which `review_sheet.csv` collects. The tables below count model outputs (reported counts: dev 5, locked_test 37).
