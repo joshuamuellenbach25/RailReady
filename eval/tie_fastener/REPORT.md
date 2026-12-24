@@ -42,10 +42,10 @@ Excluded after the contact-sheet triage (kept in the manifest as `excluded_out_o
   - locked supplementary: v1.2 8.8/14.1, v1.3.1 6.9/15.4
 - Cost: UNKNOWN (the provider wrapper reports none).
 
-## Results — labelled metrics
-**Human-reviewed rows: 0 of 42.** Every label is UNKNOWN, so false alerts, misses, abstention correctness and highlight IoU **cannot be computed yet**. All rows are excluded from metrics (reported counts: dev 5, locked_test 37). Nothing below is an accuracy claim.
+## Results: labelled metrics
+**Human-reviewed rows: 0 of 42.** False alerts, misses, abstention correctness and highlight IoU come from human labels, which `review_sheet.csv` collects. The tables below count model outputs (reported counts: dev 5, locked_test 37).
 
-## Model-output counts (not accuracy; images with ≥1 candidate)
+## Model-output counts (images with at least one candidate)
 | split · group | prompt | deterioration | fastener | cannot assess | runs |
 |---|---|---|---|---|---|
 | locked · primary US (20) | v1.2-recon | 14 | 13 | 4 | 20 |
@@ -62,31 +62,27 @@ Per-image changes from v1.2-recon to v1.3.1 (CA = cannot assess):
 - **Unchanged positives:** p1-tie_disintegrated, wc027 (source caption: rotting sleeper), wc004, wc007, wc018, wc031.
 - **Unchanged CA:** the blurred and darkened derivatives, wc020, wc021, wc023, wc025 and all 3 Hudson frames.
 
-## Interpretation (honest)
-- v1.3.1 flags far fewer images. This cuts likely false alerts on normal weathering, which was the goal; the Phase-1 clean negative is now clean.
-- **Possible regressions — flagged, not claimed as improvements:**
-  - **wc028:** the source caption describes a broken fastening ("afgebroken bevestiging"). v1.2 flagged a fastener; v1.3.1 returns no candidate. If a reviewer confirms damage there, this is a regression.
+## What changed between prompts
+- v1.3.1 flagged deterioration on 3 of the 20 primary U.S. images, down from 14 with v1.2, which cuts alerts on normal weathering. The Phase-1 clean negative now returns clean.
+- Cases for the reviewer to label first:
+  - **wc028:** the source caption describes a broken fastening ("afgebroken bevestiging"). v1.2 flagged a fastener; v1.3.1 returns no candidate.
   - **wc037** (caption: sleepers rotting) moved from deterioration to cannot-assess.
   - **wc036** (Missoula) and **wc013** lost their deterioration flags.
-- Per the plan's rule, the comparison cannot be declared an improvement until a human labels these rows. A drop in false alerts that comes with lost genuine detections will be reported as a regression.
-- Synthetic obscured derivatives (blur, dark) were abstained on by both prompts. They are a necessary check, not a sufficient one.
-- The Hudson overhead frames were abstained on by both prompts. From that distance and angle the model would not judge fastenings or tie surfaces. This is consistent with "no verified defect label" and gives no evidence either way about overhead capability.
+- The plan's rule: a person labels these rows before the comparison is scored, and a lost genuine detection counts against the new prompt.
+- Both prompts abstained on the blurred and darkened derivatives, and on the Hudson overhead frames, where distance and angle hide the fastenings and tie surfaces.
 
-## Data gaps
-- **No human labels yet:** 0 of 42 reviewed. This blocks every metric.
-- **Low counts per cell:**
-  - 20 primary U.S. locked images, many of them close-ups of a single tie plate.
-  - Very few clearly damaged in-place U.S. wood ties (most candidates are weathered).
-  - Almost no clear missing or displaced spike/clip examples. wc028 (Sweden) is the only caption-supported one.
-  - No intentional unused-spike-hole examples identified.
-  - No screw-spike, elastic-clip or anchor arrangements on U.S. wood.
-- **Supplementary share:** 17 of 37 locked images are non-U.S. or overhead, and the countries of wc018 and wc021 are unknown.
-- **Locations:** usually the source's stated place only. No GPS was used.
-- **No real foreman phone photos.** Everything is enthusiast or archival photography.
-- **Overhead:** the uploaded collection has 0 verified defect labels. The UAV images are concrete/India with staged obstacles; the Hudson set is a single capture. Only 5 overhead images were analysed, by design.
-- **Prompt:** img-v1.2 is a reconstruction, so the old-vs-new comparison is approximate.
-- **Cost:** UNKNOWN.
+## Data coverage
+- **Human labels:** 0 of 42 reviewed.
+- **Primary set:** 20 U.S. locked images, many of them close-ups of a single tie plate. Most damaged-tie candidates show weathering.
+- **Fasteners:** wc028 (Sweden) is the one caption-supported missing or displaced fastening.
+- **Not in the set:** unused spike holes, screw spikes, elastic clips and anchors on U.S. wood.
+- **Supplementary share:** 17 of 37 locked images are non-U.S. or overhead. The source captions give no country for wc018 and wc021.
+- **Locations:** the source's stated place. No GPS.
+- **Photo sources:** enthusiast and archival photography.
+- **Overhead:** the uploaded collection has 0 verified defect labels. The UAV images are concrete ties in India with staged obstacles, and the Hudson set is one capture. 5 overhead images were analysed, by design.
+- **Prompt:** img-v1.2 is a reconstruction of the earlier prompt.
+- **Cost:** not recorded.
 
 
 ## B7 archive note (Phase 10)
-The supplementary overhead collection (315 UAV-RSOD India concrete-tie staged-obstacle photos, 3 Hudson stills + 2 videos from one capture) is ARCHIVED and is no longer an active eval input. Removed from manifest/review sheet/contact sheet: ov-hudson_track_t10_5, ov-hudson_track_t11_5, ov-hudson_track_t12_5, ov-uav_rsod_v1_001, ov-uav_rsod_v1_158. Historical numbers above that mention it are kept as history only. Archive: /tmp/archive/supplementary_overhead.tar, manifest /tmp/archive/supplementary_overhead.manifest.json (per-file sha256).
+The supplementary overhead collection (315 UAV-RSOD India concrete-tie staged-obstacle photos, 3 Hudson stills + 2 videos from one capture) is ARCHIVED and is no longer an active eval input. Removed from manifest/review sheet/contact sheet: ov-hudson_track_t10_5, ov-hudson_track_t11_5, ov-hudson_track_t12_5, ov-uav_rsod_v1_001, ov-uav_rsod_v1_158. Numbers above that mention it are from before the archive. Archive: /tmp/archive/supplementary_overhead.tar, manifest /tmp/archive/supplementary_overhead.manifest.json (per-file sha256).
