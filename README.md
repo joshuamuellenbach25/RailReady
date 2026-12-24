@@ -26,7 +26,7 @@ sequenceDiagram
 
 ## My contribution
 
-Karthik Reddy Pagilla and I built RailReady for the construction track at VibeCon 2026. I field-tested the map and capture screen in San Francisco and wrote our pitch. After the event, I [added map-based inspections, work orders, invoices and handoff checklists](https://github.com/joshuamuellenbach25/RailReady/commit/c35682e6c48813e25b946568ffb2b3e0244c3d46) and open-sourced the project.
+Karthik Reddy Pagilla and I built RailReady for the construction track at VibeCon 2026. I field-tested the rail map and capture screen on San Francisco track, wrote the pitch, and kept building: I [built map-based inspections, work orders, invoices and handoff checklists](https://github.com/joshuamuellenbach25/RailReady/commit/c35682e6c48813e25b946568ffb2b3e0244c3d46) and open-sourced the project.
 
 ## How the image review works
 
